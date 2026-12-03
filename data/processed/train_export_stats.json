@@ -1,0 +1,16 @@
+{
+  "entities": 16246,
+  "queries": 1665,
+  "train_entities": 667,
+  "holdout_entities": 167,
+  "train_queries": 1329,
+  "holdout_queries": 336,
+  "train_rows": 10632,
+  "holdout_rows": 336,
+  "k": 6,
+  "negatives_per_query": 8,
+  "sft_minimum_rows": 1000,
+  "meets_sft_minimum": true,
+  "holdout_seal": "5030a618bc214540f909e64becd6933eb98b523f1b75b78af614fb8c0f9c3092",
+  "holdout_top1_cover_rate": 1.0
+}

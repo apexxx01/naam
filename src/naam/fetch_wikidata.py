@@ -70,20 +70,37 @@ BLOCKS = {
         "match": '?item wdt:P31 wd:Q5 ; wdt:P27 wd:Q668 ; wdt:P106 wd:Q82955 .',
         "note": "Indian citizens occupation politician",
     },
+    "districts": {
+        "match": "?item wdt:P31 wd:Q1149652 ; wdt:P17 wd:Q668 .",
+        "note": "districts of India",
+    },
 }
 
+# Two fixes over the first version, both measured in:
+#
+# 1. Pagination is over **distinct items**, not rows. With aliases joined in,
+#    LIMIT/OFFSET over rows makes a page look full while covering a fraction of
+#    the entities, and OFFSET over duplicate rows can skip items outright.
+# 2. Indic `rdfs:label` counts as a surface form as well as `skos:altLabel`.
+#    Hindi Wikipedia titles and native labels are the biggest single source of
+#    native spellings for Indian entities, and alt labels alone miss them.
 QUERY = """
 SELECT ?item ?itemLabel ?alias ?aliasLang WHERE {{
-  {match}
+  {{
+    SELECT DISTINCT ?item WHERE {{
+      {match}
+    }} ORDER BY ?item LIMIT {limit} OFFSET {offset}
+  }}
   OPTIONAL {{
-    ?item skos:altLabel ?alias .
+    {{ ?item skos:altLabel ?alias . }}
+    UNION
+    {{ ?item rdfs:label ?alias . }}
     FILTER(LANG(?alias) IN ({langs}))
     BIND(LANG(?alias) AS ?aliasLang)
   }}
   SERVICE wikibase:label {{ bd:serviceParam wikibase:language "en,hi,ta,bn,kn,te,mr,ml,pa,gu". }}
 }}
 ORDER BY ?item
-LIMIT {limit} OFFSET {offset}
 """
 
 

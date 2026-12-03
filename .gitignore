@@ -2,6 +2,7 @@
 data/raw/
 
 # large derived pair set — released via HF/Kaggle, not git
+data/processed/pairs_all.jsonl
 data/processed/aksharantar_*.jsonl
 
 # transient

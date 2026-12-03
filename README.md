@@ -6,7 +6,24 @@ Adaptive Intelligence Challenge entry.
 
 ## Status
 
-Phase 3 scaffold. The harness and the **deterministic baseline** exist; nothing is trained yet and no platform credits have been spent. SOTA-style claims do not belong in this repo until `results/` contains a measured number.
+Dataset v1 is built and the **deterministic baseline** is measured on it. Nothing is
+trained yet and no platform credits have been spent.
+
+| | |
+|---|---|
+| Entity table | 16,246 entities, 12,437 with an Indic-script label or alias |
+| Clean transliteration pairs | 510,120 of 7,296,303 scanned (7.0%) |
+| Queries (romanized → QID) | 1,665 over 834 entities |
+| Deterministic baseline | retrieval@1 **0.733** (95% CI 0.712–0.755), recall@10 0.902, MRR 0.802 |
+| Abstention | coverage 0.966 at threshold 0.60, answered precision 0.759 |
+| Training export | 10,632 reranking rows, 336 sealed holdout rows |
+
+The earlier 0.866 came from 82 queries on 1,480 entities. At 20× the queries the
+same retriever scores 0.733 — that drop is the honest number, and it is why the
+join was scaled before anything was trained.
+
+Licence terms matter as much as the score: **93% of Aksharantar is excluded by
+source before any join**. See `DATA_CARD.md`.
 
 ## Why the baseline exists first
 
@@ -25,5 +42,37 @@ If arm 4 does not beat arm 2 with a CI that excludes zero, the honest result is 
 make test     # unit tests + fixture smoke eval
 make eval     # baseline metrics on the fixtures
 ```
+
+On the built dataset:
+
+```bash
+make data-wikidata && make data-langs   # cached downloads + licence audits
+make join                               # entity-disjoint queries
+python3 -m naam.evaluate --entities data/processed/entities.jsonl \
+    --queries data/processed/queries.jsonl --threshold 0.60 \
+    --json results/real-baseline.json
+```
+
+## Train (AutoScientist — spends credits)
+
+The training arm is scripted against Adaption's REST API, stdlib only. The task is
+candidate reranking, not QID generation: a small model cannot memorise 16k QIDs, but
+it can pick from a shortlist.
+
+```bash
+make train-export        # 10,632 prompt/completion rows + a sealed holdout
+make adaption-plan       # offline: row count, model, exact run plan
+
+# needs a key from Adaption -> Settings -> API keys; never commit it
+export ADAPTION_API_KEY=...
+python3 -m naam.adaption_run models
+python3 -m naam.adaption_run upload --train data/processed/train_sft.jsonl
+python3 -m naam.adaption_run launch --dataset-id <id> --wait
+python3 -m naam.adaption_run download --run-id <id>
+```
+
+`plan` makes no network calls at all; `launch` is the only command that can spend.
+The holdout (`data/processed/holdout_rerank.jsonl`) is sealed in
+`holdout_seal.json` before any run and is never trained on.
 
 Stdlib only for the harness — no dependency install required to reproduce a number.

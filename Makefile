@@ -16,6 +16,24 @@ data-wikidata:
 data-audit:
 	$(PYTHON) -m naam.fetch_aksharantar --lang hin --audit-only
 
+data-langs:
+	$(PYTHON) -m naam.fetch_aksharantar --lang hin --lang ben --lang tam --lang mar
+
+pairs-all:
+	cat data/processed/aksharantar_hin.jsonl data/processed/aksharantar_ben.jsonl \
+	    data/processed/aksharantar_tam.jsonl data/processed/aksharantar_mar.jsonl \
+	    > data/processed/pairs_all.jsonl
+
+join: pairs-all
+	$(PYTHON) -m naam.join --entities data/raw/wikidata \
+	    --pairs data/processed/pairs_all.jsonl --out data/processed/queries.jsonl
+
+train-export:
+	$(PYTHON) -m naam.train_export
+
+adaption-plan:
+	$(PYTHON) -m naam.adaption_run plan
+
 lint:
 	$(PYTHON) -m compileall -q src tests
 

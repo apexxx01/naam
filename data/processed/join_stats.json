@@ -1,12 +1,13 @@
 {
-  "pairs_seen": 300703,
-  "no_entity_for_native": 300614,
-  "matched": 89,
-  "entities_in_table": 1480,
-  "entities_with_native_surface": 279,
-  "distinct_native_surfaces": 668,
-  "ambiguous_roman_forms": 0,
-  "queries_written": 82,
-  "distinct_entities_in_queries": 39,
-  "queries_per_entity_mean": 2.1
+  "pairs_seen": 510120,
+  "no_entity_for_native": 507533,
+  "matched": 2586,
+  "skipped_bad_roman": 1,
+  "entities_in_table": 16246,
+  "entities_with_native_surface": 13278,
+  "distinct_native_surfaces": 47331,
+  "ambiguous_roman_forms": 72,
+  "queries_written": 1665,
+  "distinct_entities_in_queries": 834,
+  "queries_per_entity_mean": 2.0
 }

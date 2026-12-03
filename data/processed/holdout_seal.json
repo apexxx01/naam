@@ -1,0 +1,5 @@
+{
+  "file": "holdout_rerank.jsonl",
+  "sha256": "5030a618bc214540f909e64becd6933eb98b523f1b75b78af614fb8c0f9c3092",
+  "note": "sealed before any AutoScientist run; never trained on"
+}

@@ -1,32 +1,32 @@
 {
-  "entities": 1480,
+  "entities": 16246,
   "threshold": 0.6,
   "k": 20,
   "deterministic_baseline": {
     "arm": "baseline",
     "overall": {
-      "n": 82,
-      "retrieval@1": 0.8659,
+      "n": 1665,
+      "retrieval@1": 0.7333,
       "retrieval@1_ci": [
-        0.7927,
-        0.939
+        0.7123,
+        0.755
       ],
-      "recall@10": 0.9512,
-      "mrr": 0.9195,
-      "coverage": 0.9146,
-      "answered_precision": 0.9467
+      "recall@10": 0.9015,
+      "mrr": 0.8023,
+      "coverage": 0.9658,
+      "answered_precision": 0.7593
     },
     "attested": {
-      "n": 82,
-      "retrieval@1": 0.8659,
+      "n": 1665,
+      "retrieval@1": 0.7333,
       "retrieval@1_ci": [
-        0.7927,
-        0.939
+        0.7123,
+        0.755
       ],
-      "recall@10": 0.9512,
-      "mrr": 0.9195,
-      "coverage": 0.9146,
-      "answered_precision": 0.9467
+      "recall@10": 0.9015,
+      "mrr": 0.8023,
+      "coverage": 0.9658,
+      "answered_precision": 0.7593
     },
     "in_attested": {
       "n": 0,
