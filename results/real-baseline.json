@@ -1,0 +1,44 @@
+{
+  "entities": 1480,
+  "threshold": 0.6,
+  "k": 20,
+  "deterministic_baseline": {
+    "arm": "baseline",
+    "overall": {
+      "n": 82,
+      "retrieval@1": 0.8659,
+      "retrieval@1_ci": [
+        0.7927,
+        0.939
+      ],
+      "recall@10": 0.9512,
+      "mrr": 0.9195,
+      "coverage": 0.9146,
+      "answered_precision": 0.9467
+    },
+    "attested": {
+      "n": 82,
+      "retrieval@1": 0.8659,
+      "retrieval@1_ci": [
+        0.7927,
+        0.939
+      ],
+      "recall@10": 0.9512,
+      "mrr": 0.9195,
+      "coverage": 0.9146,
+      "answered_precision": 0.9467
+    },
+    "in_attested": {
+      "n": 0,
+      "retrieval@1": 0.0,
+      "retrieval@1_ci": [
+        0.0,
+        0.0
+      ],
+      "recall@10": 0.0,
+      "mrr": 0.0,
+      "coverage": 0.0,
+      "answered_precision": 0.0
+    }
+  }
+}

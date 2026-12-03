@@ -1,0 +1,12 @@
+# third-party downloads — reproduced by `make data-wikidata` / `make data-audit`
+data/raw/
+
+# large derived pair set — released via HF/Kaggle, not git
+data/processed/aksharantar_*.jsonl
+
+# transient
+*.tmp
+.DS_Store
+__pycache__/
+*.pyc
+.venv/

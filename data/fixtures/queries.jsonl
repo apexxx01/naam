@@ -1,0 +1,26 @@
+# SMALL SYNTHETIC FIXTURE — spelling drift only, no real user data.
+# attested=true means this surface form is present in the entity table.
+{"text": "varanasi", "gold_qid": "Q1", "attested": true, "script": "devanagari"}
+{"text": "banares", "gold_qid": "Q1", "attested": true, "script": "devanagari"}
+{"text": "vaaranasi", "gold_qid": "Q1", "attested": true, "script": "devanagari"}
+{"text": "kashi", "gold_qid": "Q1", "attested": true, "script": "devanagari"}
+{"text": "sachan", "gold_qid": "Q2", "attested": false, "script": "devanagari"}
+{"text": "sachhin", "gold_qid": "Q2", "attested": true, "script": "devanagari"}
+{"text": "sachin tendulkar", "gold_qid": "Q2", "attested": true, "script": "devanagari"}
+{"text": "zomato", "gold_qid": "Q3", "attested": true, "script": "devanagari"}
+{"text": "zomaato", "gold_qid": "Q3", "attested": false, "script": "devanagari"}
+{"text": "paytm", "gold_qid": "Q4", "attested": true, "script": "devanagari"}
+{"text": "paytm", "gold_qid": "Q4", "attested": true, "script": "devanagari"}
+{"text": "madras", "gold_qid": "Q5", "attested": true, "script": "tamil"}
+{"text": "chennai", "gold_qid": "Q5", "attested": true, "script": "tamil"}
+{"text": "calcutta", "gold_qid": "Q6", "attested": true, "script": "bengali"}
+{"text": "kolkatta", "gold_qid": "Q6", "attested": true, "script": "bengali"}
+{"text": "bangalore", "gold_qid": "Q7", "attested": true, "script": "kannada"}
+{"text": "bengalooru", "gold_qid": "Q7", "attested": true, "script": "kannada"}
+{"text": "ambarsar", "gold_qid": "Q8", "attested": true, "script": "gurmukhi"}
+{"text": "amritsar", "gold_qid": "Q8", "attested": true, "script": "gurmukhi"}
+{"text": "ratan tata", "gold_qid": "Q9", "attested": true, "script": "devanagari"}
+{"text": "ratan navl tata", "gold_qid": "Q9", "attested": false, "script": "devanagari"}
+{"text": "infosys", "gold_qid": "Q10", "attested": true, "script": "devanagari"}
+{"text": "infosis", "gold_qid": "Q10", "attested": false, "script": "devanagari"}
+{"text": "zzzqqq", "gold_qid": "NONE", "attested": false, "script": "unknown"}

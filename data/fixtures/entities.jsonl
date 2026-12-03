@@ -1,0 +1,12 @@
+# SMALL SYNTHETIC FIXTURE — not a claim, not the real dataset. Used only to
+# exercise the harness. Replace with the Wikidata/Aksharantar build in Phase 3.
+{"qid": "Q1", "label": "Varanasi", "aliases": ["Banaras", "Kashi", "vaaranasi", "Benares"], "type": "place", "script": "devanagari"}
+{"qid": "Q2", "label": "Sachin Tendulkar", "aliases": ["Sachin", "sachhin", "Sachin Ramesh Tendulkar"], "type": "person", "script": "devanagari"}
+{"qid": "Q3", "label": "Zomato", "aliases": ["zomato", "Zomato Ltd"], "type": "brand", "script": "devanagari"}
+{"qid": "Q4", "label": "Paytm", "aliases": ["Paytm", "paytm", "One97"], "type": "brand", "script": "devanagari"}
+{"qid": "Q5", "label": "Chennai", "aliases": ["Madras", "chennai", "Chennapattanam"], "type": "place", "script": "tamil"}
+{"qid": "Q6", "label": "Kolkata", "aliases": ["Calcutta", "kolkata", "Kolkatta"], "type": "place", "script": "bengali"}
+{"qid": "Q7", "label": "Bengaluru", "aliases": ["Bangalore", "bengaluru", "Bengalooru"], "type": "place", "script": "kannada"}
+{"qid": "Q8", "label": "Amritsar", "aliases": ["amritsar", "Ambarsar"], "type": "place", "script": "gurmukhi"}
+{"qid": "Q9", "label": "Ratan Tata", "aliases": ["Ratan Naval Tata", "ratan tata"], "type": "person", "script": "devanagari"}
+{"qid": "Q10", "label": "Infosys", "aliases": ["infosys", "Infosys Limited"], "type": "brand", "script": "devanagari"}

@@ -1,0 +1,12 @@
+{
+  "pairs_seen": 300703,
+  "no_entity_for_native": 300614,
+  "matched": 89,
+  "entities_in_table": 1480,
+  "entities_with_native_surface": 279,
+  "distinct_native_surfaces": 668,
+  "ambiguous_roman_forms": 0,
+  "queries_written": 82,
+  "distinct_entities_in_queries": 39,
+  "queries_per_entity_mean": 2.1
+}

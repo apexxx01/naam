@@ -1,0 +1,6 @@
+# The harness is stdlib-only on purpose: anyone must be able to reproduce a
+# reported number without an install step.
+#
+# Training and data-fetch extras are pinned here when they are actually added.
+# numpy
+# rapidfuzz

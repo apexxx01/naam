@@ -1,0 +1,38 @@
+{
+  "lang": "hin",
+  "splits_scanned": [
+    "train",
+    "valid",
+    "test"
+  ],
+  "total_pairs": 1315624,
+  "clean_pairs": 300703,
+  "blocked_pairs": 1014921,
+  "clean_share": 0.2286,
+  "per_split": {
+    "test": 10112,
+    "train": 1299155,
+    "valid": 6357
+  },
+  "sources_clean": {
+    "Samanantar": 154110,
+    "Existing": 131773,
+    "AK-Freq": 12806,
+    "AK-NEI": 1188,
+    "AK-NEF": 826
+  },
+  "sources_blocked": {
+    "IndicCorp": 958614,
+    "Dakshina": 31295,
+    "Wikidata": 25012
+  },
+  "blocked_patterns": [
+    "indiccorp",
+    "wiki",
+    "oscar",
+    "commoncrawl",
+    "dakshina",
+    "urlhaus",
+    "openphish"
+  ]
+}
