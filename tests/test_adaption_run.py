@@ -37,14 +37,32 @@ class PlanTests(unittest.TestCase):
             self.assertEqual(adaption_run.count_rows(path), 1)
 
     def test_missing_key_exits_with_instruction(self):
-        with mock.patch.dict(os.environ, {}, clear=True):
-            with self.assertRaises(SystemExit):
-                adaption_run._token()
+        with tempfile.TemporaryDirectory() as tmp:
+            missing = str(Path(tmp) / "nokey")
+            with mock.patch.dict(os.environ, {}, clear=True), \
+                    mock.patch.object(adaption_run, "KEY_FILE", missing):
+                with self.assertRaises(SystemExit):
+                    adaption_run._token()
 
     def test_key_is_read_from_environment(self):
         with mock.patch.dict(os.environ, {adaption_run.KEY_ENV: "pt_live_test"}):
             self.assertEqual(adaption_run._token(), "pt_live_test")
 
+    def test_key_is_read_from_gitignored_file(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / ".env.adaption"
+            path.write_text("# local only\npt_from_file\n", encoding="utf-8")
+            with mock.patch.dict(os.environ, {}, clear=True), \
+                    mock.patch.object(adaption_run, "KEY_FILE", str(path)):
+                self.assertEqual(adaption_run._token(), "pt_from_file")
+
+    def test_key_file_accepts_assignment_form(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / ".env.adaption"
+            path.write_text(f"{adaption_run.KEY_ENV}=pt_assigned\n", encoding="utf-8")
+            with mock.patch.dict(os.environ, {}, clear=True), \
+                    mock.patch.object(adaption_run, "KEY_FILE", str(path)):
+                self.assertEqual(adaption_run._token(), "pt_assigned")
 
 if __name__ == "__main__":
     unittest.main()

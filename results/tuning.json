@@ -1,0 +1,40 @@
+{
+  "entities": 16246,
+  "holdout_seal": "5030a618bc214540f909e64becd6933eb98b523f1b75b78af614fb8c0f9c3092",
+  "selection": {
+    "on": "train entities only",
+    "train_entities": 667,
+    "holdout_entities": 167,
+    "train_queries_measured": 1329,
+    "chosen_threshold": 0.69,
+    "at_chosen": {
+      "threshold": 0.69,
+      "n": 1329,
+      "answered": 1141,
+      "coverage": 0.8585,
+      "answered_precision": 0.8195,
+      "correct_answered": 935
+    },
+    "at_0.60": {
+      "threshold": 0.6,
+      "n": 1329,
+      "answered": 1280,
+      "coverage": 0.9631,
+      "answered_precision": 0.7562,
+      "correct_answered": 968
+    }
+  },
+  "holdout": {
+    "note": "arm 2 measured on the exact candidate lists arm 4 is shown; not comparable to the 0.733 overall retrieval@1 over 16k entities",
+    "arm2_top1_accuracy": 0.753,
+    "n": 336,
+    "at_chosen": {
+      "threshold": 0.69,
+      "n": 336,
+      "answered": 291,
+      "coverage": 0.8661,
+      "answered_precision": 0.8144,
+      "correct_answered": 237
+    }
+  }
+}

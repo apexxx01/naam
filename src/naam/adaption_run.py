@@ -19,6 +19,10 @@ but this script has **not been exercised against the live API** — there is no
 key on this machine yet. First real run should be ``plan``, then ``models``,
 then ``upload``, then ``launch``. Anything the server rejects prints its body
 verbatim instead of being swallowed.
+
+Key handling: ``ADAPTION_API_KEY`` wins; otherwise the key is read from
+``.env.adaption`` (gitignored), so it never has to be exported, pasted, or
+committed. ``ADAPTION_KEY_FILE`` points the fallback somewhere else.
 """
 
 from __future__ import annotations
@@ -34,6 +38,9 @@ from pathlib import Path
 
 BASE = "https://api.prod.adaptionlabs.ai/api/v1"
 KEY_ENV = "ADAPTION_API_KEY"
+# Fallback so the key never enters shell history, a paste, or a commit.
+KEY_FILE_ENV = "ADAPTION_KEY_FILE"
+KEY_FILE = ".env.adaption"
 # Tiny AutoScientist: under 10B parameters, LoRA SFT, 1,000-row minimum.
 DEFAULT_MODEL = "Qwen/Qwen3.5-0.8B"
 
@@ -44,12 +51,23 @@ class ApiError(RuntimeError):
 
 def _token() -> str:
     key = os.environ.get(KEY_ENV, "").strip()
-    if not key:
-        raise SystemExit(
-            f"{KEY_ENV} is not set. Create a key in Adaption under "
-            "Settings -> API keys, then export it for this shell."
-        )
-    return key
+    if key:
+        return key
+    path = Path(os.environ.get(KEY_FILE_ENV, KEY_FILE))
+    if path.exists():
+        for line in path.read_text(encoding="utf-8").splitlines():
+            line = line.strip()
+            if not line or line.startswith("#"):
+                continue
+            if line.startswith(f"{KEY_ENV}="):
+                line = line[len(KEY_ENV) + 1:]
+            return line.strip()
+    raise SystemExit(
+        f"{KEY_ENV} is not set. Create a key in Adaption under "
+        f"Settings -> API keys, then either export {KEY_ENV} for this shell "
+        f"or write the key (or {KEY_ENV}=<key>) into {KEY_FILE}, which is "
+        "gitignored so it never lands in shell history or a commit."
+    )
 
 
 def _call(

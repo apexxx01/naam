@@ -34,6 +34,19 @@ train-export:
 adaption-plan:
 	$(PYTHON) -m naam.adaption_run plan
 
+adaption-models:
+	$(PYTHON) -m naam.adaption_run models
+
+adaption-upload:
+	$(PYTHON) -m naam.adaption_run upload
+
+adaption-launch:
+	$(PYTHON) -m naam.adaption_run launch --dataset-id $(DATASET_ID) --wait
+
+tune:
+	$(PYTHON) -m naam.tune --holdout data/processed/holdout_rerank.jsonl \
+	    --seal data/processed/holdout_seal.json --json results/tuning.json
+
 lint:
 	$(PYTHON) -m compileall -q src tests
 

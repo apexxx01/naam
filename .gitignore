@@ -5,7 +5,11 @@ data/raw/
 data/processed/pairs_all.jsonl
 data/processed/aksharantar_*.jsonl
 
+# local secret: the Adaption key, never exported or committed
+.env.adaption
+
 # transient
+results/*.log
 *.tmp
 .DS_Store
 __pycache__/

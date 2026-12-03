@@ -15,7 +15,7 @@ trained yet and no platform credits have been spent.
 | Clean transliteration pairs | 510,120 of 7,296,303 scanned (7.0%) |
 | Queries (romanized → QID) | 1,665 over 834 entities |
 | Deterministic baseline | retrieval@1 **0.733** (95% CI 0.712–0.755), recall@10 0.902, MRR 0.802 |
-| Abstention | coverage 0.966 at threshold 0.60, answered precision 0.759 |
+| Abstention | threshold **0.69** (chosen on train entities): coverage 0.866, answered precision **0.814** on the sealed holdout |
 | Training export | 10,632 reranking rows, 336 sealed holdout rows |
 
 The earlier 0.866 came from 82 queries on 1,480 entities. At 20× the queries the
@@ -58,6 +58,35 @@ python3 -m naam.evaluate --entities data/processed/entities.jsonl \
 The training arm is scripted against Adaption's REST API, stdlib only. The task is
 candidate reranking, not QID generation: a small model cannot memorise 16k QIDs, but
 it can pick from a shortlist.
+
+```bash
+make adaption-plan     # offline: rows + exact run plan, no network
+make adaption-models   # read-only: list base models (needs the key)
+make adaption-upload   # upload the 10,632 rows, do not train
+make adaption-launch DATASET_ID=<id>   # SPENDS CREDITS: start the run
+```
+
+The key is read from `ADAPTION_API_KEY`, or failing that from `.env.adaption`,
+which is gitignored — so it is never exported, pasted, or committed. That file
+holds one line: the raw key, or `ADAPTION_API_KEY=<key>`.
+
+## Abstention
+
+The published threshold is chosen on **train entities only** and reported on the
+sealed holdout, so the holdout precision is not fitted to itself:
+
+```bash
+make tune    # verifies the holdout seal, then results/tuning.json
+```
+
+It also reports arm 2's accuracy *inside the candidate lists arm 4 is shown*.
+That is the number the tuned model has to beat; the 0.733 overall retrieval@1
+over 16k entities is not comparable to it.
+
+Measured: threshold **0.69** chosen on 1,329 train-entity queries (coverage
+0.859, precision 0.820); the same threshold on the 336-row sealed holdout gives
+coverage 0.866 and precision 0.814, against 0.963 / 0.756 at the old 0.60.
+Arm 2 on those sealed candidate lists is **0.753** top-1.
 
 ```bash
 make train-export        # 10,632 prompt/completion rows + a sealed holdout
