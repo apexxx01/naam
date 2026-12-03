@@ -4,7 +4,7 @@ export PYTHONPATH := src
 .PHONY: test eval lint clean data-wikidata data-audit
 
 test:
-	$(PYTHON) -m unittest discover -s tests -t . -v
+	$(PYTHON) -m unittest discover -s tests -v
 
 eval:
 	$(PYTHON) -m naam.evaluate --entities data/fixtures/entities.jsonl --queries data/fixtures/queries.jsonl --threshold 0.60
