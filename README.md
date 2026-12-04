@@ -6,8 +6,10 @@ Adaptive Intelligence Challenge entry.
 
 ## Status
 
-Dataset v1 is built and the **deterministic baseline** is measured on it. Nothing is
-trained yet and no platform credits have been spent.
+Dataset v1 is built and the **deterministic baseline** is measured on it. An
+AutoScientist run is live on the 10,632 exported rows (raw passthrough ingest of
+`Qwen/Qwen3.5-2B`). Its checkpoint is scored against the sealed **0.753** gate;
+until that number exists this card claims nothing about arm 4.
 
 | | |
 |---|---|
@@ -17,6 +19,8 @@ trained yet and no platform credits have been spent.
 | Deterministic baseline | retrieval@1 **0.733** (95% CI 0.712–0.755), recall@10 0.902, MRR 0.802 |
 | Abstention | threshold **0.69** (chosen on train entities): coverage 0.866, answered precision **0.814** on the sealed holdout |
 | Training export | 10,632 reranking rows, 336 sealed holdout rows |
+| Training run | `3a3bb1f4…` live on dataset `abfac43a…` (10,632 rows, raw ingest), 3 iterations, target win rate 0.70 |
+| Tuned model (arm 4) | **not measured yet** — `make score-arm4` on the same 336 sealed rows, paired CI |
 
 The earlier 0.866 came from 82 queries on 1,480 entities. At 20× the queries the
 same retriever scores 0.733 — that drop is the honest number, and it is why the
@@ -101,6 +105,24 @@ python3 -m naam.adaption_run download --run-id <id>
 ```
 
 `plan` makes no network calls at all; `launch` is the only command that can spend.
+
+## Measure the checkpoint
+
+`make score-arm4` runs the downloaded adapter on the **same 336 sealed rows** arm 2
+is scored on and reports the paired delta with a bootstrap CI. That is the whole
+point: a win has to be a measured win on the rows the gate was set on, and a wash
+is reported as a wash. An unparsable reply counts as a miss, and the seal is
+verified before the holdout is read.
+
+```bash
+python3 -m naam.adaption_run download --run-id <id> --out artifacts/checkpoint.tgz
+make score-base                             # arm 1: base model, no adapter
+make score-arm4 ADAPTER=artifacts/checkpoint # arm 4: delta vs 0.753
+```
+
+The scorer shells out to a Python with `mlx_lm` installed (`--mlx-python`, or
+`$MLX_PY`); the harness itself stays stdlib-only. Weights go in `artifacts/`,
+which is gitignored.
 The holdout (`data/processed/holdout_rerank.jsonl`) is sealed in
 `holdout_seal.json` before any run and is never trained on.
 

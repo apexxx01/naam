@@ -1,5 +1,6 @@
 import unittest
 
+from naam.fuse_lora import normalize_key
 from naam.score_arm import paired_delta, parse_choice
 
 
@@ -21,6 +22,24 @@ class ParseChoiceTest(unittest.TestCase):
 
     def test_first_usable_number_wins(self):
         self.assertEqual(parse_choice("Option 1 and option 6", 6), 1)
+
+
+class NormalizeKeyTest(unittest.TestCase):
+    def test_peft_prefix_and_tower_are_mapped(self):
+        peft = "base_model.model.model.language_model.layers.3.self_attn.q_proj"
+        self.assertEqual(
+            normalize_key(peft),
+            "language_model.model.layers.3.self_attn.q_proj",
+        )
+
+    def test_already_plain_key_is_unchanged(self):
+        self.assertEqual(normalize_key("model.layers.0.mlp.up_proj"), "model.layers.0.mlp.up_proj")
+
+    def test_language_model_prefix_kept_when_not_tower(self):
+        self.assertEqual(
+            normalize_key("language_model.model.layers.0.mlp.down_proj"),
+            "language_model.model.layers.0.mlp.down_proj",
+        )
 
 
 class PairedDeltaTest(unittest.TestCase):
@@ -52,6 +71,15 @@ class PairedDeltaTest(unittest.TestCase):
     def test_empty_rows_are_rejected(self):
         with self.assertRaises(ValueError):
             paired_delta([], [], draws=10)
+
+
+class FuseRejectsUnmatchedTest(unittest.TestCase):
+    def test_fuse_without_torch_or_mlx_is_not_imported_at_module_load(self):
+        # The repo is stdlib-only: neither mlx nor torch may be needed to import
+        # the fuser, so the normalisation logic stays testable here.
+        import naam.fuse_lora as fuse
+
+        self.assertFalse(hasattr(fuse, "mx"))
 
 
 if __name__ == "__main__":

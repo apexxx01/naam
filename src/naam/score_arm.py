@@ -102,10 +102,18 @@ def _worker(args) -> int:
         for index, row in enumerate(rows, 1):
             prompt = row["prompt"]
             if args.format == "chat":
+                # ``default`` passes no thinking flag, which is what training
+                # used. ``off`` closes the reasoning block, needed for the base
+                # arm: left on, it writes a plan instead of a number and every
+                # reply is unparsable.
+                kwargs = {}
+                if args.thinking == "off":
+                    kwargs["enable_thinking"] = False
                 prompt = tokenizer.apply_chat_template(
                     [{"role": "user", "content": prompt}],
                     add_generation_prompt=True,
                     tokenize=False,
+                    **kwargs,
                 )
             reply = generate(
                 model,
@@ -128,6 +136,7 @@ def score(
     adapter: Path | None,
     mlx_python: str,
     data_format: str = "chat",
+    thinking: str = "default",
     max_tokens: int = REPLIES,
     limit: int | None = None,
 ) -> dict:
@@ -160,6 +169,7 @@ def score(
             "--rows-in", str(rows_in),
             "--preds-out", str(preds_out),
             "--format", data_format,
+            "--thinking", thinking,
             "--max-tokens", str(max_tokens),
         ]
         if adapter is not None:
@@ -204,6 +214,7 @@ def score(
         "checkpoint": str(adapter) if adapter else "(no adapter: base model)",
         "base_model": model,
         "data_format": data_format,
+        "thinking": thinking,
         "holdout_seal": digest,
         "rows_scored": len(sealed),
         "unparsable_replies": unparsable,
@@ -225,6 +236,12 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--rows-in", type=Path, help=argparse.SUPPRESS)
     parser.add_argument("--preds-out", type=Path, help=argparse.SUPPRESS)
     parser.add_argument("--format", choices=("chat", "raw"), default="chat")
+    parser.add_argument(
+        "--thinking",
+        choices=("default", "off"),
+        default="default",
+        help="'off' closes the reasoning block (the base arm needs this)",
+    )
     parser.add_argument("--max-tokens", type=int, default=REPLIES)
     parser.add_argument(
         "--holdout", type=Path, default=Path("data/processed/holdout_rerank.jsonl")
@@ -253,6 +270,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         adapter=args.adapter,
         mlx_python=args.mlx_python,
         data_format=args.format,
+        thinking=args.thinking,
         max_tokens=args.max_tokens,
         limit=args.limit,
     )

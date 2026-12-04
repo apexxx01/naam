@@ -1,6 +1,11 @@
 PYTHON ?= python3
 export PYTHONPATH := src
 
+# Scoring runs the checkpoint locally: MLX needs its own interpreter, and the
+# base model is the same weights the adapter was trained on.
+MLX_PYTHON ?= /Library/Frameworks/Python.framework/Versions/3.14/bin/python3
+MODEL ?= mlx-community/Qwen3.5-2B-4bit
+
 .PHONY: test eval lint clean data-wikidata data-audit tune score-base score-arm4
 
 test:
@@ -48,10 +53,16 @@ tune:
 	    --seal data/processed/holdout_seal.json --json results/tuning.json
 
 score-base:
-	$(PYTHON) -m naam.score_arm --json results/arm1-base.json
+	$(PYTHON) -m naam.score_arm --model $(MODEL) --thinking off \
+	    --json results/arm1-base.json
 
+# ADAPTER= for a live PEFT checkpoint, or MODEL=<fused dir> once fused.
 score-arm4:
-	$(PYTHON) -m naam.score_arm --adapter $(ADAPTER) --json results/arm4-score.json
+	$(PYTHON) -m naam.score_arm --model $(MODEL) \
+	    $(if $(ADAPTER),--adapter $(ADAPTER)) --json results/arm4-score.json
+
+fuse-lora:
+	$(MLX_PYTHON) -m naam.fuse_lora --base $(BASE) --adapter $(ADAPTER) --out $(FUSED)
 
 lint:
 	$(PYTHON) -m compileall -q src tests
