@@ -10,6 +10,8 @@ data/processed/aksharantar_*.jsonl
 
 # transient
 results/*.log
+# Downloaded base weights + checkpoints: large, re-fetchable, never committed.
+artifacts/
 *.tmp
 .DS_Store
 __pycache__/
