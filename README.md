@@ -20,6 +20,7 @@ until that number exists this card claims nothing about arm 4.
 | Abstention | threshold **0.69** (chosen on train entities): coverage 0.866, answered precision **0.814** on the sealed holdout |
 | Training export | 10,632 reranking rows, 336 sealed holdout rows |
 | Training run | `3a3bb1f4…` live on dataset `abfac43a…` (10,632 rows, raw ingest), 3 iterations, target win rate 0.70 |
+| Base model (arm 1) | top-1 **0.5982** on the sealed holdout, 0 unparsable; paired delta vs arm 2 **−0.1548** (CI −0.2173…−0.0923) |
 | Tuned model (arm 4) | **not measured yet** — `make score-arm4` on the same 336 sealed rows, paired CI |
 
 The earlier 0.866 came from 82 queries on 1,480 entities. At 20× the queries the
@@ -39,6 +40,11 @@ The entry's credibility rests on beating the dumb solution, not the zero-shot mo
 4. our tuned model
 
 If arm 4 does not beat arm 2 with a CI that excludes zero, the honest result is "no gain" and the card says so.
+
+Arm 1 is measured on the sealed holdout: **0.5982** top-1 with no unparsable
+replies, against arm 2's 0.753 — a paired delta of −0.1548 (CI −0.2173…−0.0923)
+over the same 336 rows. Arm 2's number was reproduced exactly by the scorer, so
+the gate and the scoring path agree before arm 4 is judged against them.
 
 ## Run
 
