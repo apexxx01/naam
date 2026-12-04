@@ -1,0 +1,19 @@
+{
+  "holdout_seal": "5030a618bc214540f909e64becd6933eb98b523f1b75b78af614fb8c0f9c3092",
+  "rows_scored": 336,
+  "arm3_top1_accuracy": 0.3482,
+  "arm2_top1_accuracy": 0.753,
+  "delta_vs_arm2": -0.4048,
+  "delta_ci95": [
+    -0.4583,
+    -0.3542
+  ],
+  "beats_arm2": false,
+  "outcomes": {
+    "exact": 118,
+    "ambiguous": 16,
+    "none": 202,
+    "empty": 0
+  },
+  "exact_decision_rate": 0.3512
+}
