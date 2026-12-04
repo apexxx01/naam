@@ -52,6 +52,9 @@ tune:
 	$(PYTHON) -m naam.tune --holdout data/processed/holdout_rerank.jsonl \
 	    --seal data/processed/holdout_seal.json --json results/tuning.json
 
+arm3:
+	$(PYTHON) -m naam.exact_match --json results/arm3-exact.json
+
 score-base:
 	$(PYTHON) -m naam.score_arm --model $(MODEL) --thinking off \
 	    --json results/arm1-base.json

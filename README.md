@@ -21,6 +21,7 @@ until that number exists this card claims nothing about arm 4.
 | Training export | 10,632 reranking rows, 336 sealed holdout rows |
 | Training run | `3a3bb1f4…` live on dataset `abfac43a…` (10,632 rows, raw ingest), 3 iterations, target win rate 0.70 |
 | Base model (arm 1) | top-1 **0.5982** on the sealed holdout, 0 unparsable; paired delta vs arm 2 **−0.1548** (CI −0.2173…−0.0923) |
+| Transliterate-then-match (arm 3) | top-1 **0.3482** — an exact match decides only 118 of 336 rows (16 ambiguous, 202 no match) |
 | Tuned model (arm 4) | **not measured yet** — `make score-arm4` on the same 336 sealed rows, paired CI |
 
 The earlier 0.866 came from 82 queries on 1,480 entities. At 20× the queries the
