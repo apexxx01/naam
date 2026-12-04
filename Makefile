@@ -1,7 +1,7 @@
 PYTHON ?= python3
 export PYTHONPATH := src
 
-.PHONY: test eval lint clean data-wikidata data-audit
+.PHONY: test eval lint clean data-wikidata data-audit tune score-base score-arm4
 
 test:
 	$(PYTHON) -m unittest discover -s tests -v
@@ -46,6 +46,12 @@ adaption-launch:
 tune:
 	$(PYTHON) -m naam.tune --holdout data/processed/holdout_rerank.jsonl \
 	    --seal data/processed/holdout_seal.json --json results/tuning.json
+
+score-base:
+	$(PYTHON) -m naam.score_arm --json results/arm1-base.json
+
+score-arm4:
+	$(PYTHON) -m naam.score_arm --adapter $(ADAPTER) --json results/arm4-score.json
 
 lint:
 	$(PYTHON) -m compileall -q src tests

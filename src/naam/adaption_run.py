@@ -28,6 +28,7 @@ committed. ``ADAPTION_KEY_FILE`` points the fallback somewhere else.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import sys
@@ -41,8 +42,9 @@ KEY_ENV = "ADAPTION_API_KEY"
 # Fallback so the key never enters shell history, a paste, or a commit.
 KEY_FILE_ENV = "ADAPTION_KEY_FILE"
 KEY_FILE = ".env.adaption"
-# Tiny AutoScientist: under 10B parameters, LoRA SFT, 1,000-row minimum.
-DEFAULT_MODEL = "Qwen/Qwen3.5-0.8B"
+# Smallest instruct model in GET /autoscientist/models that is under 10B and
+# covers Indic scripts well. 0.8B is not in the catalog; list it with `models`.
+DEFAULT_MODEL = "Qwen/Qwen3.5-2B"
 
 
 class ApiError(RuntimeError):
@@ -140,31 +142,46 @@ def plan(train_path: Path, model: str, k_preview: int = 2) -> dict:
 
 
 def upload_dataset(train_path: Path, token: str, name: str) -> dict:
+    # Verified against the live API on 2026-12-04. The shape is exact:
+    # ``processing_mode`` and ``column_mapping`` are fields of ``source``.
+    # A top-level ``name`` is a 500; a top-level ``processing_mode`` is
+    # silently ignored, which leaves the dataset at ``awaiting_input``
+    # (awaiting_column_selection) and ``POST /autoscientist`` rejects it with
+    # 422 TRAINING_DATASET_NOT_PREPARED. ``raw`` keeps the candidate-list
+    # prompts byte-identical; ``adapt`` would rephrase them and destroy the
+    # task being trained.
     created = _call(
         "POST", "/datasets", token,
         {
-            "name": name,
-            "file_format": "jsonl",
-            "processing_mode": "raw",
-            "column_mapping": {"prompt": "prompt", "completion": "completion"},
+            "source": {
+                "type": "file",
+                "name": name,
+                "file_format": "jsonl",
+                "processing_mode": "raw",
+                "column_mapping": {"prompt": "prompt", "completion": "completion"},
+            },
         },
     )
+    dataset_id = created.get("dataset_id")
     instructions = created.get("upload_instructions") or {}
     for field in ("url", "s3_key"):
         if not instructions.get(field):
             raise ApiError(f"create dataset returned no upload_instructions.{field}")
+    data = train_path.read_bytes()
     _put_file(instructions["url"], train_path)
+    # The per-dataset completion endpoint takes the sha256 of the bytes PUT.
     complete = _call(
-        "POST", "/datasets/upload/complete", token,
+        "POST", f"/datasets/{dataset_id}/upload/complete", token,
         {
             "s3_key": instructions["s3_key"],
             "name": name,
             "file_format": "jsonl",
-            "file_size_bytes": train_path.stat().st_size,
+            "file_size_bytes": len(data),
+            "sha256": hashlib.sha256(data).hexdigest(),
         },
     )
     return {
-        "dataset_id": complete.get("dataset_id") or created.get("dataset_id"),
+        "dataset_id": complete.get("dataset_id") or dataset_id,
         "status": complete.get("status"),
     }
 
