@@ -36,6 +36,12 @@ from pathlib import Path
 from typing import Sequence
 
 from .index import build_index, load_entities
+from .paired import (
+    discordant_counts,
+    mcnemar_exact_p,
+    power_at,
+    rows_for_power,
+)
 from .tune import holdout_list_rows, verify_seal
 
 DEFAULT_MLX_PYTHON = "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3"
@@ -210,6 +216,9 @@ def score(
     index = build_index(load_entities(entities))
     baseline_hits = [row["correct"] for row in holdout_list_rows(index, sealed)]
     stats = paired_delta(model_hits, baseline_hits)
+    # Same rows, so the gate test is paired: McNemar on the discordant rows,
+    # and the n that effect would need for 80 % power, not just the delta.
+    model_only, arm2_only = discordant_counts(model_hits, baseline_hits)
     return {
         "checkpoint": (
             str(adapter)
@@ -232,6 +241,16 @@ def score(
         "delta_ci95": stats["delta_ci95"],
         "beats_arm2": stats["beats_arm2"],
         "bootstrap_draws": stats["draws"],
+        "discordant": {
+            "model_only": model_only,
+            "arm2_only": arm2_only,
+            "net": model_only - arm2_only,
+        },
+        "mcnemar_exact_p": round(mcnemar_exact_p(model_only, arm2_only), 4),
+        "power_at_this_n": round(power_at(model_only, arm2_only, len(sealed)), 4),
+        "rows_for_80pct_power": rows_for_power(
+            model_only, arm2_only, len(sealed)
+        ),
         "rows": per_row,
     }
 

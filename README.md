@@ -2,7 +2,9 @@
 
 Romanized Indic entity resolution: given a name as people actually type it (`sachan`, `vaaranasi`, `zomato`), resolve it to a Wikidata entity — or abstain.
 
-Adaptive Intelligence Challenge entry.
+Adaptive Intelligence Challenge entry. The release docs are
+[MODEL_CARD.md](MODEL_CARD.md) (the HF model card) and
+[REPRODUCE.md](REPRODUCE.md) (every command, expected output and runtime).
 
 ## Status
 
@@ -10,7 +12,10 @@ Dataset v1 is built and all four arms are measured on the same 336 sealed rows.
 The AutoScientist checkpoint scores **0.7976** top-1 against the deterministic
 baseline's **0.753** — a +4.5 point point estimate whose paired 95% CI
 (−0.006…0.098) still includes zero. **That is a wash by the pre-registered gate,
-and this card reports it as one.**
+and this card reports it as one.** The rows are paired, so the test is too:
+McNemar's exact test on the 73 discordant rows (44 only the model wins, 29 only
+the retriever) gives **p = 0.1006**, and at this effect size **≈848 sealed rows**
+would be needed for 80% power — at 336 the power is ≈0.42.
 
 | | |
 |---|---|
@@ -23,7 +28,7 @@ and this card reports it as one.**
 | Training run | `3a3bb1f4…` **succeeded** on dataset `abfac43a…` (10,632 rows, raw ingest): best win rate 0.6537 against a 0.70 target, 4 epochs, LoRA r=32 α=64 |
 | Base model (arm 1) | top-1 **0.5982** on the sealed holdout, 0 unparsable; paired delta vs arm 2 **−0.1548** (CI −0.2173…−0.0923) |
 | Transliterate-then-match (arm 3) | top-1 **0.3482** — an exact match decides only 118 of 336 rows (16 ambiguous, 202 no match) |
-| Tuned model (arm 4) | top-1 **0.7976** on the same 336 sealed rows, 0 unparsable; paired delta vs arm 2 **+0.0446** (CI −0.0060…0.0982) — **does not clear the gate** |
+| Tuned model (arm 4) | top-1 **0.7976** on the same 336 sealed rows, 0 unparsable; paired delta vs arm 2 **+0.0446** (CI −0.0060…0.0982), McNemar exact **p = 0.1006** — **does not clear the gate** |
 
 The earlier 0.866 came from 82 queries on 1,480 entities. At 20× the queries the
 same retriever scores 0.733 — that drop is the honest number, and it is why the
@@ -51,7 +56,9 @@ the gate and the scoring path agree before arm 4 is judged against them.
 Arm 4 reaches **0.7976**, a paired delta of **+0.0446** (CI −0.0060…0.0982). The
 point estimate is above the baseline; the interval crosses zero, so the honest
 reading on 336 rows is *no established gain*, and 336 rows is the binding limit,
-not the model.
+not the model. 848 sealed rows would be needed for 80% power, and the clean query
+set stops at 336: all 1,665 queries on the 167 held-out entities are already
+used, so growing it would mean training entities (memorisation) or a v2 dataset.
 
 ### The scoring trap this run hit
 

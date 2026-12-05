@@ -15,6 +15,14 @@
   ],
   "beats_arm2": false,
   "bootstrap_draws": 2000,
+  "discordant": {
+    "model_only": 44,
+    "arm2_only": 29,
+    "net": 15
+  },
+  "mcnemar_exact_p": 0.1006,
+  "power_at_this_n": 0.4222,
+  "rows_for_80pct_power": 848,
   "rows": [
     {
       "gold_qid": "Q100085",
