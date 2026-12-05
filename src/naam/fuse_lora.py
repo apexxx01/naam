@@ -51,6 +51,24 @@ def normalize_key(name: str) -> str:
     return name
 
 
+def resolve_module(module: str, weight_names) -> str | None:
+    """Find the base tensor a PEFT module key refers to.
+
+    The same text tower is spelled two ways depending on who saved the file:
+    PEFT checkpoints keep ``language_model.model.`` while the HF base keeps
+    ``model.language_model.``. Try both before declaring a module unmatched.
+    """
+    candidates = [module]
+    if module.startswith("language_model.model."):
+        candidates.append("model.language_model." + module[len("language_model.model."):])
+    if module.startswith("model.language_model."):
+        candidates.append("language_model.model." + module[len("model.language_model."):])
+    for candidate in candidates:
+        if f"{candidate}.weight" in weight_names:
+            return candidate
+    return None
+
+
 def load_base(base: Path) -> tuple[dict, dict]:
     import mlx.core as mx  # noqa: PLC0415 - only this tool needs mlx
 
@@ -105,13 +123,21 @@ def fuse_weights(weights: dict, adapter_dir: Path) -> dict:
     if not pairs:
         raise SystemExit("no lora_A/lora_B pairs found in the adapter")
 
-    unknown = [module for module in pairs if f"{module}.weight" not in weights]
+    resolved: dict[str, dict] = {}
+    unknown = []
+    for module, sides in pairs.items():
+        target = resolve_module(module, weights)
+        if target is None:
+            unknown.append(module)
+            continue
+        resolved[target] = sides
     if unknown:
         sample = sorted(weights)[:3]
         raise SystemExit(
             f"{len(unknown)} adapter modules have no base tensor, e.g. {unknown[:3]}; "
             f"base tensors look like {sample}"
         )
+    pairs = resolved
 
     for module, sides in pairs.items():
         name = f"{module}.weight"

@@ -1,6 +1,6 @@
 import unittest
 
-from naam.fuse_lora import normalize_key
+from naam.fuse_lora import normalize_key, resolve_module
 from naam.score_arm import paired_delta, parse_choice
 
 
@@ -39,6 +39,30 @@ class NormalizeKeyTest(unittest.TestCase):
         self.assertEqual(
             normalize_key("language_model.model.layers.0.mlp.down_proj"),
             "language_model.model.layers.0.mlp.down_proj",
+        )
+
+
+class ResolveModuleTest(unittest.TestCase):
+    def test_peft_tower_spelling_finds_hf_base_tensor(self):
+        weights = {"model.language_model.layers.0.mlp.up_proj.weight": None}
+        self.assertEqual(
+            resolve_module("language_model.model.layers.0.mlp.up_proj", weights),
+            "model.language_model.layers.0.mlp.up_proj",
+        )
+
+    def test_exact_spelling_wins_when_both_exist(self):
+        weights = {
+            "language_model.model.layers.0.mlp.up_proj.weight": None,
+            "model.language_model.layers.0.mlp.up_proj.weight": None,
+        }
+        self.assertEqual(
+            resolve_module("language_model.model.layers.0.mlp.up_proj", weights),
+            "language_model.model.layers.0.mlp.up_proj",
+        )
+
+    def test_unknown_module_is_none_not_dropped(self):
+        self.assertIsNone(
+            resolve_module("language_model.model.layers.9.nope", {})
         )
 
 

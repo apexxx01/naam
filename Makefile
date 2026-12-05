@@ -59,13 +59,21 @@ score-base:
 	$(PYTHON) -m naam.score_arm --model $(MODEL) --thinking off \
 	    --json results/arm1-base.json
 
-# ADAPTER= for a live PEFT checkpoint, or MODEL=<fused dir> once fused.
+# MODEL=<fused dir> once fused. --thinking off matters: the tuned model writes a
+# numbered "Thinking Process:" trace, and with a short reply budget the first
+# integer in it is always 1, which scores every row as option 1 (0.1935, the
+# rate at which option 1 happens to be gold). Scoring must read the answer, not
+# the plan, so thinking is disabled exactly as it is for the base arm.
 score-arm4:
-	$(PYTHON) -m naam.score_arm --model $(MODEL) \
+	$(PYTHON) -m naam.score_arm --model $(MODEL) --thinking off \
 	    $(if $(ADAPTER),--adapter $(ADAPTER)) --json results/arm4-score.json
 
 fuse-lora:
 	$(MLX_PYTHON) -m naam.fuse_lora --base $(BASE) --adapter $(ADAPTER) --out $(FUSED)
+
+score-fused:
+	$(PYTHON) -m naam.score_arm --model artifacts/naam-rerank-fused --thinking off \
+	    --json results/arm4-score.json
 
 lint:
 	$(PYTHON) -m compileall -q src tests

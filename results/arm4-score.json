@@ -1,0 +1,2036 @@
+{
+  "checkpoint": "(fused weights: artifacts/naam-rerank-fused)",
+  "base_model": "artifacts/naam-rerank-fused",
+  "data_format": "chat",
+  "thinking": "off",
+  "holdout_seal": "5030a618bc214540f909e64becd6933eb98b523f1b75b78af614fb8c0f9c3092",
+  "rows_scored": 336,
+  "unparsable_replies": 0,
+  "arm2_top1_accuracy": 0.753,
+  "arm4_top1_accuracy": 0.7976,
+  "delta_vs_arm2": 0.0446,
+  "delta_ci95": [
+    -0.006,
+    0.0982
+  ],
+  "beats_arm2": false,
+  "bootstrap_draws": 2000,
+  "rows": [
+    {
+      "gold_qid": "Q100085",
+      "choice": 5,
+      "chosen_qid": "Q100085",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q101244993",
+      "choice": 4,
+      "chosen_qid": "Q101244993",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q101245368",
+      "choice": 1,
+      "chosen_qid": "Q101245368",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q1025468",
+      "choice": 5,
+      "chosen_qid": "Q141163176",
+      "correct": false
+    },
+    {
+      "gold_qid": "Q1025468",
+      "choice": 5,
+      "chosen_qid": "Q141163176",
+      "correct": false
+    },
+    {
+      "gold_qid": "Q104608137",
+      "choice": 4,
+      "chosen_qid": "Q104608137",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q104608137",
+      "choice": 4,
+      "chosen_qid": "Q104608137",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q104889755",
+      "choice": 4,
+      "chosen_qid": "Q104889755",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q104889755",
+      "choice": 6,
+      "chosen_qid": "Q104889755",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q1050649",
+      "choice": 6,
+      "chosen_qid": "Q1050649",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q105553955",
+      "choice": 2,
+      "chosen_qid": "Q101413526",
+      "correct": false
+    },
+    {
+      "gold_qid": "Q1070",
+      "choice": 1,
+      "chosen_qid": "Q1070",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q1070",
+      "choice": 3,
+      "chosen_qid": "Q1070",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q1070",
+      "choice": 3,
+      "chosen_qid": "Q1070",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q1070",
+      "choice": 2,
+      "chosen_qid": "Q269899",
+      "correct": false
+    },
+    {
+      "gold_qid": "Q1070",
+      "choice": 4,
+      "chosen_qid": "Q269899",
+      "correct": false
+    },
+    {
+      "gold_qid": "Q107115537",
+      "choice": 2,
+      "chosen_qid": "Q107115537",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q107115537",
+      "choice": 6,
+      "chosen_qid": "Q107115537",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q107115537",
+      "choice": 6,
+      "chosen_qid": "Q107115537",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q1076823",
+      "choice": 4,
+      "chosen_qid": "Q1076823",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q1076823",
+      "choice": 2,
+      "chosen_qid": "Q1076823",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q108266881",
+      "choice": 4,
+      "chosen_qid": "Q108266881",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q109313258",
+      "choice": 5,
+      "chosen_qid": "Q109313258",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q109313258",
+      "choice": 3,
+      "chosen_qid": "Q109313258",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q1094828",
+      "choice": 3,
+      "chosen_qid": "Q1094828",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q109535238",
+      "choice": 4,
+      "chosen_qid": "Q109535238",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q10955536",
+      "choice": 6,
+      "chosen_qid": "Q10955536",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q10955536",
+      "choice": 3,
+      "chosen_qid": "Q10955536",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q10956948",
+      "choice": 5,
+      "chosen_qid": "Q10956948",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q10956948",
+      "choice": 6,
+      "chosen_qid": "Q10956948",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q10958387",
+      "choice": 2,
+      "chosen_qid": "Q115813789",
+      "correct": false
+    },
+    {
+      "gold_qid": "Q10958387",
+      "choice": 6,
+      "chosen_qid": "Q112030632",
+      "correct": false
+    },
+    {
+      "gold_qid": "Q10958387",
+      "choice": 3,
+      "chosen_qid": "Q10958387",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q10958469",
+      "choice": 6,
+      "chosen_qid": "Q10958469",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q10958469",
+      "choice": 6,
+      "chosen_qid": "Q10958469",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q10958469",
+      "choice": 1,
+      "chosen_qid": "Q10958469",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q10958663",
+      "choice": 2,
+      "chosen_qid": "Q10958663",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q10958663",
+      "choice": 1,
+      "chosen_qid": "Q10958663",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q10958663",
+      "choice": 1,
+      "chosen_qid": "Q47916",
+      "correct": false
+    },
+    {
+      "gold_qid": "Q109801741",
+      "choice": 3,
+      "chosen_qid": "Q109801741",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q10986262",
+      "choice": 5,
+      "chosen_qid": "Q117843103",
+      "correct": false
+    },
+    {
+      "gold_qid": "Q10986262",
+      "choice": 3,
+      "chosen_qid": "Q10986262",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q10986262",
+      "choice": 5,
+      "chosen_qid": "Q10986262",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q10986262",
+      "choice": 5,
+      "chosen_qid": "Q10986262",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q10986785",
+      "choice": 6,
+      "chosen_qid": "Q10986785",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q10986785",
+      "choice": 6,
+      "chosen_qid": "Q10986785",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q10986785",
+      "choice": 2,
+      "chosen_qid": "Q10986785",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q10986785",
+      "choice": 3,
+      "chosen_qid": "Q10986785",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q10986785",
+      "choice": 4,
+      "chosen_qid": "Q10986785",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q10986785",
+      "choice": 1,
+      "chosen_qid": "Q10986785",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q109887823",
+      "choice": 2,
+      "chosen_qid": "Q109887823",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q109888066",
+      "choice": 6,
+      "chosen_qid": "Q109888066",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q109888066",
+      "choice": 6,
+      "chosen_qid": "Q616583",
+      "correct": false
+    },
+    {
+      "gold_qid": "Q10992258",
+      "choice": 6,
+      "chosen_qid": "Q10992258",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q10992258",
+      "choice": 2,
+      "chosen_qid": "Q108770480",
+      "correct": false
+    },
+    {
+      "gold_qid": "Q10992258",
+      "choice": 4,
+      "chosen_qid": "Q33334",
+      "correct": false
+    },
+    {
+      "gold_qid": "Q11012680",
+      "choice": 3,
+      "chosen_qid": "Q11012680",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q11015226",
+      "choice": 1,
+      "chosen_qid": "Q11015226",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q1101873",
+      "choice": 2,
+      "chosen_qid": "Q1101873",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q11023042",
+      "choice": 3,
+      "chosen_qid": "Q108770480",
+      "correct": false
+    },
+    {
+      "gold_qid": "Q11023042",
+      "choice": 6,
+      "chosen_qid": "Q11023042",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q11023873",
+      "choice": 6,
+      "chosen_qid": "Q11023873",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q11030911",
+      "choice": 1,
+      "chosen_qid": "Q11030911",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q11030911",
+      "choice": 3,
+      "chosen_qid": "Q11030911",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q11058105",
+      "choice": 6,
+      "chosen_qid": "Q11058105",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q11058105",
+      "choice": 3,
+      "chosen_qid": "Q11058105",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q11058105",
+      "choice": 1,
+      "chosen_qid": "Q11058105",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q11058105",
+      "choice": 2,
+      "chosen_qid": "Q11058105",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q112182731",
+      "choice": 1,
+      "chosen_qid": "Q112182731",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q1128519",
+      "choice": 1,
+      "chosen_qid": "Q1128519",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q1128519",
+      "choice": 1,
+      "chosen_qid": "Q1128519",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q1128519",
+      "choice": 3,
+      "chosen_qid": "Q1128519",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q1128519",
+      "choice": 3,
+      "chosen_qid": "Q1128519",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q1128519",
+      "choice": 6,
+      "chosen_qid": "Q1128519",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q1128519",
+      "choice": 6,
+      "chosen_qid": "Q1128519",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q1128519",
+      "choice": 1,
+      "chosen_qid": "Q1128519",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q1128519",
+      "choice": 2,
+      "chosen_qid": "Q1128519",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q1128519",
+      "choice": 4,
+      "chosen_qid": "Q1128519",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q1134648",
+      "choice": 3,
+      "chosen_qid": "Q1134648",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q1134677",
+      "choice": 2,
+      "chosen_qid": "Q1134677",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q113485146",
+      "choice": 1,
+      "chosen_qid": "Q113485146",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q115282941",
+      "choice": 2,
+      "chosen_qid": "Q113659619",
+      "correct": false
+    },
+    {
+      "gold_qid": "Q115282941",
+      "choice": 5,
+      "chosen_qid": "Q115282941",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q1154",
+      "choice": 3,
+      "chosen_qid": "Q1154",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q1154",
+      "choice": 6,
+      "chosen_qid": "Q1154",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q1154",
+      "choice": 5,
+      "chosen_qid": "Q1154",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q116452897",
+      "choice": 2,
+      "chosen_qid": "Q116452897",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q116452897",
+      "choice": 1,
+      "chosen_qid": "Q116452897",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q116452897",
+      "choice": 3,
+      "chosen_qid": "Q116452897",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q116882274",
+      "choice": 3,
+      "chosen_qid": "Q113480387",
+      "correct": false
+    },
+    {
+      "gold_qid": "Q116882274",
+      "choice": 2,
+      "chosen_qid": "Q116882274",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q117190311",
+      "choice": 4,
+      "chosen_qid": "Q1584018",
+      "correct": false
+    },
+    {
+      "gold_qid": "Q117190311",
+      "choice": 5,
+      "chosen_qid": "Q940829",
+      "correct": false
+    },
+    {
+      "gold_qid": "Q117190311",
+      "choice": 5,
+      "chosen_qid": "Q101245019",
+      "correct": false
+    },
+    {
+      "gold_qid": "Q11750763",
+      "choice": 1,
+      "chosen_qid": "Q11268682",
+      "correct": false
+    },
+    {
+      "gold_qid": "Q11750763",
+      "choice": 5,
+      "chosen_qid": "Q11750763",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q11750763",
+      "choice": 6,
+      "chosen_qid": "Q11750763",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q11750763",
+      "choice": 5,
+      "chosen_qid": "Q11268682",
+      "correct": false
+    },
+    {
+      "gold_qid": "Q117731",
+      "choice": 5,
+      "chosen_qid": "Q117731",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q11917849",
+      "choice": 6,
+      "chosen_qid": "Q11917849",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q1192453",
+      "choice": 5,
+      "chosen_qid": "Q1192453",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q1193810",
+      "choice": 4,
+      "chosen_qid": "Q1061778",
+      "correct": false
+    },
+    {
+      "gold_qid": "Q1193810",
+      "choice": 3,
+      "chosen_qid": "Q1193810",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q1193830",
+      "choice": 5,
+      "chosen_qid": "Q1193830",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q11938328",
+      "choice": 1,
+      "chosen_qid": "Q11938328",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q121078587",
+      "choice": 6,
+      "chosen_qid": "Q121078587",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q12435810",
+      "choice": 1,
+      "chosen_qid": "Q12435810",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q12447537",
+      "choice": 3,
+      "chosen_qid": "Q12447537",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q1287117",
+      "choice": 6,
+      "chosen_qid": "Q1287117",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q1287117",
+      "choice": 5,
+      "chosen_qid": "Q6161281",
+      "correct": false
+    },
+    {
+      "gold_qid": "Q1287117",
+      "choice": 5,
+      "chosen_qid": "Q6161281",
+      "correct": false
+    },
+    {
+      "gold_qid": "Q13117711",
+      "choice": 6,
+      "chosen_qid": "Q13117711",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q13117711",
+      "choice": 2,
+      "chosen_qid": "Q13117711",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q13122257",
+      "choice": 6,
+      "chosen_qid": "Q13122257",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q13122257",
+      "choice": 1,
+      "chosen_qid": "Q13122257",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q13122257",
+      "choice": 5,
+      "chosen_qid": "Q13122257",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q13122257",
+      "choice": 1,
+      "chosen_qid": "Q13122257",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q13122257",
+      "choice": 6,
+      "chosen_qid": "Q13122257",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q1355",
+      "choice": 6,
+      "chosen_qid": "Q1355",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q1355",
+      "choice": 4,
+      "chosen_qid": "Q1355",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q1355",
+      "choice": 4,
+      "chosen_qid": "Q1355",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q1355",
+      "choice": 4,
+      "chosen_qid": "Q1355",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q1355",
+      "choice": 6,
+      "chosen_qid": "Q1355",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q1355",
+      "choice": 6,
+      "chosen_qid": "Q1355",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q1355",
+      "choice": 4,
+      "chosen_qid": "Q1355",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q1389472",
+      "choice": 4,
+      "chosen_qid": "Q1389472",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q1402563",
+      "choice": 3,
+      "chosen_qid": "Q1402563",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q141576514",
+      "choice": 4,
+      "chosen_qid": "Q116152978",
+      "correct": false
+    },
+    {
+      "gold_qid": "Q1473962",
+      "choice": 4,
+      "chosen_qid": "Q1473962",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q1478937",
+      "choice": 2,
+      "chosen_qid": "Q1478937",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q1478937",
+      "choice": 5,
+      "chosen_qid": "Q1478937",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q1538",
+      "choice": 3,
+      "chosen_qid": "Q1538",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q1619261",
+      "choice": 6,
+      "chosen_qid": "Q1619261",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q162442",
+      "choice": 6,
+      "chosen_qid": "Q3612324",
+      "correct": false
+    },
+    {
+      "gold_qid": "Q162442",
+      "choice": 2,
+      "chosen_qid": "Q2018840",
+      "correct": false
+    },
+    {
+      "gold_qid": "Q162442",
+      "choice": 6,
+      "chosen_qid": "Q162442",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q162442",
+      "choice": 2,
+      "chosen_qid": "Q162442",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q162442",
+      "choice": 5,
+      "chosen_qid": "Q162442",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q162442",
+      "choice": 6,
+      "chosen_qid": "Q1773426",
+      "correct": false
+    },
+    {
+      "gold_qid": "Q162442",
+      "choice": 6,
+      "chosen_qid": "Q162442",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q162442",
+      "choice": 3,
+      "chosen_qid": "Q162442",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q162442",
+      "choice": 3,
+      "chosen_qid": "Q162442",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q162442",
+      "choice": 1,
+      "chosen_qid": "Q162442",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q1637471",
+      "choice": 3,
+      "chosen_qid": "Q1637471",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q169997",
+      "choice": 1,
+      "chosen_qid": "Q169997",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q169997",
+      "choice": 1,
+      "chosen_qid": "Q169997",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q169997",
+      "choice": 1,
+      "chosen_qid": "Q169997",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q169997",
+      "choice": 1,
+      "chosen_qid": "Q169997",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q170454",
+      "choice": 2,
+      "chosen_qid": "Q170454",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q1707629",
+      "choice": 6,
+      "chosen_qid": "Q1707629",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q1707839",
+      "choice": 1,
+      "chosen_qid": "Q12460009",
+      "correct": false
+    },
+    {
+      "gold_qid": "Q1707839",
+      "choice": 3,
+      "chosen_qid": "Q1707839",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q1707848",
+      "choice": 4,
+      "chosen_qid": "Q1707848",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q1708042",
+      "choice": 4,
+      "chosen_qid": "Q1708042",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q1774606",
+      "choice": 4,
+      "chosen_qid": "Q1774606",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q1784846",
+      "choice": 3,
+      "chosen_qid": "Q1784846",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q178948",
+      "choice": 2,
+      "chosen_qid": "Q178948",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q178948",
+      "choice": 1,
+      "chosen_qid": "Q178948",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q186141",
+      "choice": 1,
+      "chosen_qid": "Q186141",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q19459305",
+      "choice": 2,
+      "chosen_qid": "Q19459305",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q19459305",
+      "choice": 3,
+      "chosen_qid": "Q19459305",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q19459305",
+      "choice": 5,
+      "chosen_qid": "Q19459305",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q1949364",
+      "choice": 6,
+      "chosen_qid": "Q1949364",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q199605",
+      "choice": 5,
+      "chosen_qid": "Q199605",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q199605",
+      "choice": 6,
+      "chosen_qid": "Q199605",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q199605",
+      "choice": 3,
+      "chosen_qid": "Q199605",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q200119",
+      "choice": 3,
+      "chosen_qid": "Q11149538",
+      "correct": false
+    },
+    {
+      "gold_qid": "Q200119",
+      "choice": 3,
+      "chosen_qid": "Q121410241",
+      "correct": false
+    },
+    {
+      "gold_qid": "Q200119",
+      "choice": 5,
+      "chosen_qid": "Q200119",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q200119",
+      "choice": 5,
+      "chosen_qid": "Q200119",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q200119",
+      "choice": 3,
+      "chosen_qid": "Q2717168",
+      "correct": false
+    },
+    {
+      "gold_qid": "Q200119",
+      "choice": 1,
+      "chosen_qid": "Q200119",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q200119",
+      "choice": 1,
+      "chosen_qid": "Q200119",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q2038816",
+      "choice": 1,
+      "chosen_qid": "Q2038816",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q207324",
+      "choice": 6,
+      "chosen_qid": "Q207324",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q2085464",
+      "choice": 5,
+      "chosen_qid": "Q2484025",
+      "correct": false
+    },
+    {
+      "gold_qid": "Q2088480",
+      "choice": 4,
+      "chosen_qid": "Q2088480",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q216243",
+      "choice": 2,
+      "chosen_qid": "Q216243",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q216243",
+      "choice": 4,
+      "chosen_qid": "Q216243",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q222267",
+      "choice": 1,
+      "chosen_qid": "Q222267",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q2231394",
+      "choice": 3,
+      "chosen_qid": "Q2231394",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q223517",
+      "choice": 2,
+      "chosen_qid": "Q1070",
+      "correct": false
+    },
+    {
+      "gold_qid": "Q2341875",
+      "choice": 5,
+      "chosen_qid": "Q2341875",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q2341875",
+      "choice": 4,
+      "chosen_qid": "Q2341875",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q2365710",
+      "choice": 6,
+      "chosen_qid": "Q2768828",
+      "correct": false
+    },
+    {
+      "gold_qid": "Q2365710",
+      "choice": 1,
+      "chosen_qid": "Q2768828",
+      "correct": false
+    },
+    {
+      "gold_qid": "Q2365710",
+      "choice": 2,
+      "chosen_qid": "Q2768828",
+      "correct": false
+    },
+    {
+      "gold_qid": "Q2365710",
+      "choice": 6,
+      "chosen_qid": "Q2768828",
+      "correct": false
+    },
+    {
+      "gold_qid": "Q2365710",
+      "choice": 4,
+      "chosen_qid": "Q2768828",
+      "correct": false
+    },
+    {
+      "gold_qid": "Q237847",
+      "choice": 5,
+      "chosen_qid": "Q237847",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q2441398",
+      "choice": 4,
+      "chosen_qid": "Q2441398",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q244159",
+      "choice": 1,
+      "chosen_qid": "Q244159",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q2445542",
+      "choice": 2,
+      "chosen_qid": "Q2445542",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q2468221",
+      "choice": 1,
+      "chosen_qid": "Q3813160",
+      "correct": false
+    },
+    {
+      "gold_qid": "Q247248",
+      "choice": 1,
+      "chosen_qid": "Q876483",
+      "correct": false
+    },
+    {
+      "gold_qid": "Q247248",
+      "choice": 6,
+      "chosen_qid": "Q247248",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q2544948",
+      "choice": 4,
+      "chosen_qid": "Q2544948",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q2558704",
+      "choice": 4,
+      "chosen_qid": "Q2558704",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q2577551",
+      "choice": 5,
+      "chosen_qid": "Q2577551",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q2577551",
+      "choice": 3,
+      "chosen_qid": "Q116169607",
+      "correct": false
+    },
+    {
+      "gold_qid": "Q2719362",
+      "choice": 1,
+      "chosen_qid": "Q2719362",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q2719424",
+      "choice": 1,
+      "chosen_qid": "Q2719424",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q2721515",
+      "choice": 4,
+      "chosen_qid": "Q199605",
+      "correct": false
+    },
+    {
+      "gold_qid": "Q2760800",
+      "choice": 4,
+      "chosen_qid": "Q121767895",
+      "correct": false
+    },
+    {
+      "gold_qid": "Q2767834",
+      "choice": 3,
+      "chosen_qid": "Q2767834",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q2767834",
+      "choice": 4,
+      "chosen_qid": "Q2767834",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q2767834",
+      "choice": 5,
+      "chosen_qid": "Q2767834",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q2767834",
+      "choice": 2,
+      "chosen_qid": "Q140469590",
+      "correct": false
+    },
+    {
+      "gold_qid": "Q280709",
+      "choice": 5,
+      "chosen_qid": "Q280709",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q280709",
+      "choice": 4,
+      "chosen_qid": "Q280709",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q28729",
+      "choice": 4,
+      "chosen_qid": "Q1058193",
+      "correct": false
+    },
+    {
+      "gold_qid": "Q28729",
+      "choice": 2,
+      "chosen_qid": "Q28729",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q28729",
+      "choice": 4,
+      "chosen_qid": "Q1348",
+      "correct": false
+    },
+    {
+      "gold_qid": "Q28729",
+      "choice": 3,
+      "chosen_qid": "Q28729",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q28729",
+      "choice": 1,
+      "chosen_qid": "Q11108224",
+      "correct": false
+    },
+    {
+      "gold_qid": "Q28729",
+      "choice": 2,
+      "chosen_qid": "Q1348",
+      "correct": false
+    },
+    {
+      "gold_qid": "Q28729",
+      "choice": 5,
+      "chosen_qid": "Q28729",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q300577",
+      "choice": 3,
+      "chosen_qid": "Q300577",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q3006619",
+      "choice": 3,
+      "chosen_qid": "Q3006619",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q30610827",
+      "choice": 4,
+      "chosen_qid": "Q30610827",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q30610827",
+      "choice": 6,
+      "chosen_qid": "Q30610827",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q30610827",
+      "choice": 6,
+      "chosen_qid": "Q30610827",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q30621429",
+      "choice": 2,
+      "chosen_qid": "Q66568",
+      "correct": false
+    },
+    {
+      "gold_qid": "Q33377",
+      "choice": 6,
+      "chosen_qid": "Q33377",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q33377",
+      "choice": 4,
+      "chosen_qid": "Q33377",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q33377",
+      "choice": 5,
+      "chosen_qid": "Q33377",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q33377",
+      "choice": 2,
+      "chosen_qid": "Q3595848",
+      "correct": false
+    },
+    {
+      "gold_qid": "Q33377",
+      "choice": 5,
+      "chosen_qid": "Q33377",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q33377",
+      "choice": 2,
+      "chosen_qid": "Q1025475",
+      "correct": false
+    },
+    {
+      "gold_qid": "Q3511828",
+      "choice": 3,
+      "chosen_qid": "Q109519724",
+      "correct": false
+    },
+    {
+      "gold_qid": "Q3511828",
+      "choice": 6,
+      "chosen_qid": "Q3511828",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q3511828",
+      "choice": 6,
+      "chosen_qid": "Q3511828",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q3511828",
+      "choice": 1,
+      "chosen_qid": "Q3511828",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q3511828",
+      "choice": 1,
+      "chosen_qid": "Q3511828",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q3533647",
+      "choice": 5,
+      "chosen_qid": "Q3533647",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q3533647",
+      "choice": 4,
+      "chosen_qid": "Q3533647",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q3634114",
+      "choice": 2,
+      "chosen_qid": "Q3634114",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q36796",
+      "choice": 5,
+      "chosen_qid": "Q36796",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q3813164",
+      "choice": 2,
+      "chosen_qid": "Q3813164",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q3813164",
+      "choice": 4,
+      "chosen_qid": "Q3813164",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q41496",
+      "choice": 5,
+      "chosen_qid": "Q41496",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q41496",
+      "choice": 2,
+      "chosen_qid": "Q41496",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q41496",
+      "choice": 5,
+      "chosen_qid": "Q41496",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q41562",
+      "choice": 1,
+      "chosen_qid": "Q41562",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q41562",
+      "choice": 5,
+      "chosen_qid": "Q41562",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q41562",
+      "choice": 1,
+      "chosen_qid": "Q41562",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q43433",
+      "choice": 3,
+      "chosen_qid": "Q43433",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q43433",
+      "choice": 2,
+      "chosen_qid": "Q43433",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q43433",
+      "choice": 2,
+      "chosen_qid": "Q43433",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q462766",
+      "choice": 1,
+      "chosen_qid": "Q462766",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q462766",
+      "choice": 5,
+      "chosen_qid": "Q7555486",
+      "correct": false
+    },
+    {
+      "gold_qid": "Q4629",
+      "choice": 5,
+      "chosen_qid": "Q4629",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q4654350",
+      "choice": 4,
+      "chosen_qid": "Q4654350",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q4654350",
+      "choice": 6,
+      "chosen_qid": "Q4654350",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q4654350",
+      "choice": 6,
+      "chosen_qid": "Q4654350",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q4739739",
+      "choice": 2,
+      "chosen_qid": "Q4739739",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q4739739",
+      "choice": 2,
+      "chosen_qid": "Q4739739",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q4739813",
+      "choice": 6,
+      "chosen_qid": "Q4739813",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q4789666",
+      "choice": 5,
+      "chosen_qid": "Q695591",
+      "correct": false
+    },
+    {
+      "gold_qid": "Q490878",
+      "choice": 3,
+      "chosen_qid": "Q490878",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q490878",
+      "choice": 3,
+      "chosen_qid": "Q490878",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q490878",
+      "choice": 1,
+      "chosen_qid": "Q490878",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q490878",
+      "choice": 1,
+      "chosen_qid": "Q490878",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q490878",
+      "choice": 4,
+      "chosen_qid": "Q490878",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q5087",
+      "choice": 5,
+      "chosen_qid": "Q5087",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q5087",
+      "choice": 6,
+      "chosen_qid": "Q5087",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q5087",
+      "choice": 4,
+      "chosen_qid": "Q5087",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q5087",
+      "choice": 1,
+      "chosen_qid": "Q5087",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q5087",
+      "choice": 4,
+      "chosen_qid": "Q5087",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q5207471",
+      "choice": 2,
+      "chosen_qid": "Q5207471",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q533087",
+      "choice": 3,
+      "chosen_qid": "Q533087",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q5358474",
+      "choice": 4,
+      "chosen_qid": "Q5397409",
+      "correct": false
+    },
+    {
+      "gold_qid": "Q548518",
+      "choice": 3,
+      "chosen_qid": "Q548518",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q548518",
+      "choice": 5,
+      "chosen_qid": "Q118150652",
+      "correct": false
+    },
+    {
+      "gold_qid": "Q5514847",
+      "choice": 1,
+      "chosen_qid": "Q5514847",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q589108",
+      "choice": 1,
+      "chosen_qid": "Q583568",
+      "correct": false
+    },
+    {
+      "gold_qid": "Q589108",
+      "choice": 1,
+      "chosen_qid": "Q589108",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q589108",
+      "choice": 4,
+      "chosen_qid": "Q583568",
+      "correct": false
+    },
+    {
+      "gold_qid": "Q590361",
+      "choice": 6,
+      "chosen_qid": "Q590361",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q5975736",
+      "choice": 4,
+      "chosen_qid": "Q5975736",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q616583",
+      "choice": 6,
+      "chosen_qid": "Q616583",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q622612",
+      "choice": 3,
+      "chosen_qid": "Q622612",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q622612",
+      "choice": 4,
+      "chosen_qid": "Q42197",
+      "correct": false
+    },
+    {
+      "gold_qid": "Q622827",
+      "choice": 4,
+      "chosen_qid": "Q622827",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q652376",
+      "choice": 1,
+      "chosen_qid": "Q652376",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q665105",
+      "choice": 3,
+      "chosen_qid": "Q665105",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q665105",
+      "choice": 5,
+      "chosen_qid": "Q106900724",
+      "correct": false
+    },
+    {
+      "gold_qid": "Q671757",
+      "choice": 2,
+      "chosen_qid": "Q671757",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q671757",
+      "choice": 1,
+      "chosen_qid": "Q671757",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q6734124",
+      "choice": 6,
+      "chosen_qid": "Q6734124",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q6753527",
+      "choice": 3,
+      "chosen_qid": "Q6753527",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q684523",
+      "choice": 4,
+      "chosen_qid": "Q684523",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q684523",
+      "choice": 1,
+      "chosen_qid": "Q684523",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q6934544",
+      "choice": 2,
+      "chosen_qid": "Q6715038",
+      "correct": false
+    },
+    {
+      "gold_qid": "Q6947830",
+      "choice": 2,
+      "chosen_qid": "Q6947830",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q6947830",
+      "choice": 6,
+      "chosen_qid": "Q6947830",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q707848",
+      "choice": 2,
+      "chosen_qid": "Q707848",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q707848",
+      "choice": 1,
+      "chosen_qid": "Q707848",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q709267",
+      "choice": 2,
+      "chosen_qid": "Q709267",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q709267",
+      "choice": 5,
+      "chosen_qid": "Q709267",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q709267",
+      "choice": 6,
+      "chosen_qid": "Q709267",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q709267",
+      "choice": 1,
+      "chosen_qid": "Q1815262",
+      "correct": false
+    },
+    {
+      "gold_qid": "Q709267",
+      "choice": 1,
+      "chosen_qid": "Q105163157",
+      "correct": false
+    },
+    {
+      "gold_qid": "Q712515",
+      "choice": 1,
+      "chosen_qid": "Q712515",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q712644",
+      "choice": 2,
+      "chosen_qid": "Q712644",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q7195866",
+      "choice": 6,
+      "chosen_qid": "Q7195866",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q720842",
+      "choice": 2,
+      "chosen_qid": "Q720842",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q7305523",
+      "choice": 3,
+      "chosen_qid": "Q7305523",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q7361420",
+      "choice": 1,
+      "chosen_qid": "Q7361420",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q759222",
+      "choice": 6,
+      "chosen_qid": "Q759222",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q759222",
+      "choice": 3,
+      "chosen_qid": "Q759222",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q760144",
+      "choice": 5,
+      "chosen_qid": "Q589664",
+      "correct": false
+    },
+    {
+      "gold_qid": "Q760144",
+      "choice": 2,
+      "chosen_qid": "Q760144",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q760144",
+      "choice": 1,
+      "chosen_qid": "Q760144",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q760144",
+      "choice": 5,
+      "chosen_qid": "Q760144",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q7916821",
+      "choice": 5,
+      "chosen_qid": "Q7916821",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q7916821",
+      "choice": 2,
+      "chosen_qid": "Q7916821",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q796664",
+      "choice": 1,
+      "chosen_qid": "Q796664",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q796664",
+      "choice": 2,
+      "chosen_qid": "Q796664",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q796664",
+      "choice": 6,
+      "chosen_qid": "Q796664",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q796664",
+      "choice": 1,
+      "chosen_qid": "Q796664",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q796664",
+      "choice": 2,
+      "chosen_qid": "Q796664",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q796664",
+      "choice": 6,
+      "chosen_qid": "Q796664",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q8073715",
+      "choice": 4,
+      "chosen_qid": "Q8073715",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q808365",
+      "choice": 2,
+      "chosen_qid": "Q808365",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q845662",
+      "choice": 2,
+      "chosen_qid": "Q845662",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q845662",
+      "choice": 1,
+      "chosen_qid": "Q845662",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q845662",
+      "choice": 2,
+      "chosen_qid": "Q845662",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q854820",
+      "choice": 6,
+      "chosen_qid": "Q120133547",
+      "correct": false
+    },
+    {
+      "gold_qid": "Q855122",
+      "choice": 5,
+      "chosen_qid": "Q855122",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q85740146",
+      "choice": 1,
+      "chosen_qid": "Q85740146",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q85740146",
+      "choice": 6,
+      "chosen_qid": "Q1538",
+      "correct": false
+    },
+    {
+      "gold_qid": "Q861194",
+      "choice": 3,
+      "chosen_qid": "Q861194",
+      "correct": true
+    },
+    {
+      "gold_qid": "Q936464",
+      "choice": 3,
+      "chosen_qid": "Q24930608",
+      "correct": false
+    },
+    {
+      "gold_qid": "Q936464",
+      "choice": 4,
+      "chosen_qid": "Q23808321",
+      "correct": false
+    },
+    {
+      "gold_qid": "Q9885",
+      "choice": 1,
+      "chosen_qid": "Q9885",
+      "correct": true
+    }
+  ]
+}

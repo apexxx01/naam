@@ -211,7 +211,15 @@ def score(
     baseline_hits = [row["correct"] for row in holdout_list_rows(index, sealed)]
     stats = paired_delta(model_hits, baseline_hits)
     return {
-        "checkpoint": str(adapter) if adapter else "(no adapter: base model)",
+        "checkpoint": (
+            str(adapter)
+            if adapter
+            else (
+                f"(fused weights: {model})"
+                if "fused" in Path(model).name
+                else "(no adapter: base model)"
+            )
+        ),
         "base_model": model,
         "data_format": data_format,
         "thinking": thinking,

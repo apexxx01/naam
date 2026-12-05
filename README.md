@@ -6,10 +6,11 @@ Adaptive Intelligence Challenge entry.
 
 ## Status
 
-Dataset v1 is built and the **deterministic baseline** is measured on it. An
-AutoScientist run is live on the 10,632 exported rows (raw passthrough ingest of
-`Qwen/Qwen3.5-2B`). Its checkpoint is scored against the sealed **0.753** gate;
-until that number exists this card claims nothing about arm 4.
+Dataset v1 is built and all four arms are measured on the same 336 sealed rows.
+The AutoScientist checkpoint scores **0.7976** top-1 against the deterministic
+baseline's **0.753** — a +4.5 point point estimate whose paired 95% CI
+(−0.006…0.098) still includes zero. **That is a wash by the pre-registered gate,
+and this card reports it as one.**
 
 | | |
 |---|---|
@@ -19,10 +20,10 @@ until that number exists this card claims nothing about arm 4.
 | Deterministic baseline | retrieval@1 **0.733** (95% CI 0.712–0.755), recall@10 0.902, MRR 0.802 |
 | Abstention | threshold **0.69** (chosen on train entities): coverage 0.866, answered precision **0.814** on the sealed holdout |
 | Training export | 10,632 reranking rows, 336 sealed holdout rows |
-| Training run | `3a3bb1f4…` live on dataset `abfac43a…` (10,632 rows, raw ingest), 3 iterations, target win rate 0.70 |
+| Training run | `3a3bb1f4…` **succeeded** on dataset `abfac43a…` (10,632 rows, raw ingest): best win rate 0.6537 against a 0.70 target, 4 epochs, LoRA r=32 α=64 |
 | Base model (arm 1) | top-1 **0.5982** on the sealed holdout, 0 unparsable; paired delta vs arm 2 **−0.1548** (CI −0.2173…−0.0923) |
 | Transliterate-then-match (arm 3) | top-1 **0.3482** — an exact match decides only 118 of 336 rows (16 ambiguous, 202 no match) |
-| Tuned model (arm 4) | **not measured yet** — `make score-arm4` on the same 336 sealed rows, paired CI |
+| Tuned model (arm 4) | top-1 **0.7976** on the same 336 sealed rows, 0 unparsable; paired delta vs arm 2 **+0.0446** (CI −0.0060…0.0982) — **does not clear the gate** |
 
 The earlier 0.866 came from 82 queries on 1,480 entities. At 20× the queries the
 same retriever scores 0.733 — that drop is the honest number, and it is why the
@@ -46,6 +47,22 @@ Arm 1 is measured on the sealed holdout: **0.5982** top-1 with no unparsable
 replies, against arm 2's 0.753 — a paired delta of −0.1548 (CI −0.2173…−0.0923)
 over the same 336 rows. Arm 2's number was reproduced exactly by the scorer, so
 the gate and the scoring path agree before arm 4 is judged against them.
+
+Arm 4 reaches **0.7976**, a paired delta of **+0.0446** (CI −0.0060…0.0982). The
+point estimate is above the baseline; the interval crosses zero, so the honest
+reading on 336 rows is *no established gain*, and 336 rows is the binding limit,
+not the model.
+
+### The scoring trap this run hit
+
+Scored with thinking left at its default, the tuned model answered 0.1935 —
+exactly the rate at which option 1 happens to be gold. It was not broken: it wrote
+a numbered `Thinking Process:` trace, and with an 8-token reply budget the only
+text captured was `1. **Analyze the Request:**` — so the parser read the plan's
+first bullet as the answer. With `--thinking off` the same weights answer the
+question directly and score 0.7976. Both numbers are in the log; the reported one
+is the one that reads the answer, and `make score-arm4` now pins `--thinking off`
+so the trap cannot be re-entered silently.
 
 ## Run
 
