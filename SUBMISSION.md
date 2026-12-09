@@ -73,8 +73,8 @@ The finding that matters beyond this entry is the negative one: a careful determ
 - Repository (code, full run history, `REPRODUCE.md`): https://github.com/apexxx01/naam
 - Model on Hugging Face: https://huggingface.co/theundisputedgoat/naam-rerank
 - Dataset and data card on Hugging Face: https://huggingface.co/datasets/theundisputedgoat/naam-indic-entity-resolution
+- Kaggle dataset: https://www.kaggle.com/datasets/apex001/naam-indic-entity-resolution
 - Kaggle model: TBD
-- Kaggle dataset: TBD
 
 ## Reproducibility
 
