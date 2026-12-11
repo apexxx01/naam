@@ -3,8 +3,20 @@
 Romanized Indic entity resolution: given a name as people actually type it (`sachan`, `vaaranasi`, `zomato`), resolve it to a Wikidata entity — or abstain.
 
 Adaptive Intelligence Challenge entry. The release docs are
-[MODEL_CARD.md](MODEL_CARD.md) (the HF model card) and
+[MODEL_CARD.md](MODEL_CARD.md) (the HF model card, with a runnable example),
+[DATA_CARD.md](DATA_CARD.md) (what the dataset holds and what it leaves out) and
 [REPRODUCE.md](REPRODUCE.md) (every command, expected output and runtime).
+
+Rerank one name against a shortlist you give it:
+
+```bash
+python examples/rerank_one.py --model theundisputedgoat/naam-rerank \
+    --query vaaranasi \
+    --candidate "Sarnath [Q324394] (cities)" --candidate "Varanasi [Q79980] (cities)" \
+    --candidate "Varanasi district [Q1321140] (districts)" \
+    --candidate "Ramnagar [Q1749044] (cities)" --candidate "Banaras [Q108402937] (films)"
+# -> 2
+```
 
 ## Status
 

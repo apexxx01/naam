@@ -1,3 +1,24 @@
+---
+license: apache-2.0
+base_model: Qwen/Qwen3.5-2B
+library_name: mlx
+language:
+  - hi
+  - ta
+  - bn
+  - mr
+pipeline_tag: text-generation
+datasets:
+  - theundisputedgoat/naam-indic-entity-resolution
+tags:
+  - entity-linking
+  - entity-resolution
+  - transliteration
+  - reranking
+  - lora
+  - indic
+---
+
 # naam-rerank
 
 A 2B candidate reranker for **Romanized Indic entity resolution**: given a name
@@ -9,6 +30,10 @@ The trained adapter is a LoRA checkpoint (PEFT format); the released weights her
 are that adapter **fused arithmetically into the fp16 base**, so the model loads
 as a plain `Qwen3_5ForConditionalGeneration` with no adapter plumbing.
 
+- Code, run history and every command: [github.com/apexxx01/naam](https://github.com/apexxx01/naam)
+- Dataset and data card: [theundisputedgoat/naam-indic-entity-resolution](https://huggingface.co/datasets/theundisputedgoat/naam-indic-entity-resolution)
+- Same weights on Kaggle: [apex001/naam-rerank](https://www.kaggle.com/models/apex001/naam-rerank)
+
 ## What it is for, and what it is not
 
 The task is **reranking, not recall**. The model is shown six candidates — the
@@ -18,6 +43,112 @@ the shortlist; an unparsable reply is scored as a miss, never skipped.
 
 Do not use it as a standalone entity linker over 16k entities: recall stays the
 deterministic retriever's job (recall@10 = 0.902).
+
+## Quickstart (Mac, `mlx_lm`)
+
+Runs in about 5 s on an M-series laptop after the weights are cached. The script
+is [`examples/rerank_one.py`](https://github.com/apexxx01/naam/blob/main/examples/rerank_one.py)
+in the repo; the short version:
+
+```python
+from mlx_lm import generate, load
+
+model, tokenizer = load("theundisputedgoat/naam-rerank")
+
+prompt_text = """Task: a user typed a Romanized Indian name. Choose the Wikidata entity it refers to.
+Query: vaaranasi
+Candidates:
+1. Sarnath [Q324394] (cities)
+2. Varanasi [Q79980] (cities)
+3. Varanasi district [Q1321140] (districts)
+4. Ramnagar [Q1749044] (cities)
+5. Banaras [Q108402937] (films)
+Reply with the option number only."""
+
+prompt = tokenizer.apply_chat_template(
+    [{"role": "user", "content": prompt_text}],
+    add_generation_prompt=True,
+    tokenize=False,
+    enable_thinking=False,      # required, see "the scoring trap" below
+)
+reply = generate(model, tokenizer, prompt=prompt, max_tokens=8, verbose=False)
+print(reply)                    # '2' -> Varanasi
+```
+
+Actual output of that script on this machine (11 Dec 2026):
+
+```
+reply='2'
+2
+```
+
+Two more, same weights, same script (query and the shortlist are written by hand,
+so neither is a row from the sealed holdout):
+
+| Query | Shortlist | Reply | Reading |
+|---|---|---|---|
+| `swigy` | Zomato, Flipkart, Swiggy, Paytm | `3` | picks Swiggy — a typo it was not trained on |
+| `sarnath` | Varanasi, Kashipur, Ramnagar, Varanasi district, Banaras | `1` | **wrong, and it never abstains**: Sarnath is not in the list, so there is no correct answer, yet the model still answers |
+
+That second row is the honest failure. The reranker always returns an option, so
+abstention is the retriever's job, not the model's. Treat any reply outside
+`1..N` as an abstain and fall back to the retriever's top-1.
+
+Any reply that is not one integer in `1..N` is unusable. Score it as a miss.
+
+## Quickstart (Linux, CUDA or CPU, `transformers`)
+
+Same prompt, same flags, no MLX. The weights are standard fp16 safetensors, so no
+adapter is needed here either.
+
+```python
+import torch
+from transformers import AutoModelForCausalLM, AutoTokenizer
+
+repo = "theundisputedgoat/naam-rerank"
+tokenizer = AutoTokenizer.from_pretrained(repo)
+model = AutoModelForCausalLM.from_pretrained(
+    repo, dtype=torch.float16, device_map="auto"
+).eval()
+
+prompt_text = """Task: a user typed a Romanized Indian name. Choose the Wikidata entity it refers to.
+Query: vaaranasi
+Candidates:
+1. Sarnath [Q324394] (cities)
+2. Varanasi [Q79980] (cities)
+3. Varanasi district [Q1321140] (districts)
+4. Ramnagar [Q1749044] (cities)
+5. Banaras [Q108402937] (films)
+Reply with the option number only."""
+
+messages = [{"role": "user", "content": prompt_text}]
+inputs = tokenizer.apply_chat_template(
+    messages,
+    add_generation_prompt=True,
+    enable_thinking=False,      # required, see "the scoring trap" below
+    return_tensors="pt",
+).to(model.device)
+
+with torch.no_grad():
+    out = model.generate(inputs, max_new_tokens=8, do_sample=False)
+print(tokenizer.decode(out[0][inputs.shape[-1]:], skip_special_tokens=True))
+```
+
+Expect `2`. The prompt above was checked against the training rows
+(`train_export.TEMPLATE`), and the `mlx_lm` path was run end to end for
+`vaaranasi`, `swigy` and `sarnath` on 11 Dec 2026. **This `transformers` block was
+not executed on the author's machine** (no `torch` installed there); it uses the
+same weights, the same chat template and the same `enable_thinking=False` flag as
+the verified `mlx_lm` path, so if the output differs, the decode step is the thing
+to check first.
+
+## The scoring trap: thinking must stay off
+
+Both snippets set `enable_thinking=False`. Keep it that way. Left at its default,
+this checkpoint writes a numbered `Thinking Process:` and an 8-token budget reads
+the plan's first bullet as the answer — which scores 0.1935, exactly the rate at
+which option 1 is gold. With thinking off the same weights score 0.7976. Every
+scorer in the repo pins the flag.
 
 ## Result on the sealed holdout
 
@@ -46,14 +177,19 @@ Same 336 sealed rows, same six-option lists, for every arm. The seal
 
 | | |
 |---|---|
-| Base | `Qwen/Qwen3.5-2B` (fp16 shards; adapter trained against `togethercomputer/Qwen3.5-2B`) |
+| Base | `Qwen/Qwen3.5-2B` (fp16), the model the Adaption run was trained against |
+| Adapter | LoRA r = 32, α = 64, dropout 0.05, text tower only (vision blocks excluded) |
 | Task | candidate reranking, 6 options, reply = option number |
-| Rows | 10,632 prompt/completion rows from 1,329 train-entity queries × 8 shortlists |
-| LoRA | r = 32, α = 64, dropout 0.05, text tower only (vision blocks excluded) |
+| Rows | 10,632 prompt/completion rows: 1,329 train-entity queries × 8 shortlists |
 | Modules | `q, k, v, o, gate, up, down` projections |
 | Schedule | 4 epochs, 84 steps, target win rate 0.70, best reached 0.6537 |
 | Ingest | raw (passthrough) — an `adapt` reshape would rewrite the candidate lists |
 | Final train loss | 0.0082 (no NaN batches) |
+| Run | Adaption AutoScientist run `3a3bb1f4-9d29-4dfe-926f-3dce5a5f7f46` |
+| Release | adapter fused into the base (`W' = W + (α/r)·B@A`), fp16 safetensors |
+
+Arm 1 is the same `Qwen/Qwen3.5-2B` weights as a 4-bit MLX conversion, with no
+adapter, so the two rows differ only by the adapter and the eval rig.
 
 Rows are derived from real joined queries only: Wikidata labels/aliases joined to
 licence-audited Aksharantar pairs. No generated or augmented rows.
@@ -64,33 +200,15 @@ licence-audited Aksharantar pairs. No generated or augmented rows.
   spelling, so the claim under test is generalisation to unseen entities.
 - The holdout was sealed by SHA-256 before any training run and has never been
   trained on; every scorer verifies the seal before reading it.
-- Scoring runs with the chat template and **thinking disabled**. Left at its default,
-  this checkpoint writes a numbered `Thinking Process:` and an 8-token budget reads
-  the plan's first bullet as the answer — which scores 0.1935, exactly the rate at
-  which option 1 is gold. That trap is documented in the repo.
-
-## Usage
-
-```bash
-# from the naam repo: score on the sealed holdout
-make score-fused     # python3 -m naam.score_arm --model <this dir> --thinking off
-
-# a single prompt (chat template, thinking off)
-#   Task: a user typed a Romanized Indian name. Choose the Wikidata entity it refers to.
-#   Query: sachan
-#   Candidates:
-#   1. Sachan [Q…]
-#   ...
-#   Reply with the option number only.
-```
-
-Expect the reply to be one integer in 1…6. Treat anything else as abstention from
-the reranker and fall back to the retriever's top-1.
+- Scoring runs with the chat template and **thinking disabled** (see the trap above).
+- The gate and the four arms were fixed in the repo before arm 4 was scored.
 
 ## Limitations
 
 - **Romanization only.** Queries are Latin-script renderings; native-script input is
   handled by the transliterate-then-match arm, not this one.
+- **It never abstains.** A reply is always an option number; abstention lives in the
+  retriever's threshold.
 - **Entity coverage is a sampled slice.** The entity table is 16,246 entities across
   films, politicians, cricketers, companies, universities, districts and cities,
   capped by page count rather than exhausted.
@@ -106,9 +224,9 @@ the reranker and fall back to the retriever's top-1.
 
 | File | What |
 |---|---|
-| `model.safetensors`, `config.json`, `tokenizer*`, `chat_template.jinja` | fused fp16 weights, loadable with `mlx_lm` |
+| `model.safetensors`, `config.json`, `tokenizer*`, `chat_template.jinja` | fused fp16 weights, loadable with `mlx_lm` or `transformers` |
+| `examples/rerank_one.py` (in the repo) | the single-example script quoted above |
 | `REPRODUCE.md` (in the repo) | every command, expected output and runtime |
-| dataset card | entity table, licence audit, query construction |
 
 ## Licence
 

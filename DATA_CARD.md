@@ -1,3 +1,22 @@
+---
+license: other
+license_name: mixed-wikidata-cc0-and-aksharantar-clean-slice
+language:
+  - hi
+  - ta
+  - bn
+  - mr
+task_categories:
+  - text-generation
+size_categories:
+  - 10K<n<100K
+tags:
+  - entity-linking
+  - entity-resolution
+  - transliteration
+  - indic
+---
+
 # naam dataset card
 
 Romanized Indic entity resolution: `(romanized name, Wikidata QID)` pairs, plus the
@@ -7,6 +26,21 @@ AI4Bharat Aksharantar romanization pairs, with a licence audit run **before** an
 This card states what is in the dataset, what was excluded and why, and what is
 missing. The audit is the point: the obvious build would have shipped rows that are
 not ours to redistribute.
+
+Code and the trained model are in the sibling release:
+[github.com/apexxx01/naam](https://github.com/apexxx01/naam) and
+[theundisputedgoat/naam-rerank](https://huggingface.co/theundisputedgoat/naam-rerank).
+
+## Files in this release
+
+| File | Rows | What |
+|---|---|---|
+| `entities.jsonl` | 16,246 | the entity table the queries resolve against |
+| `queries.jsonl` | 1,665 | every joined query, before splitting |
+| `train_sft.jsonl` | 10,632 | prompt/completion reranking rows, train entities only |
+| `holdout_rerank.jsonl` | 336 | the sealed evaluation rows |
+| `holdout_seal.json` | 1 | SHA-256 of the holdout file |
+| `join_stats.json` | 1 | the join counters quoted above |
 
 ## Entity table
 
@@ -71,6 +105,20 @@ Join is exact on the **native script** side only: a native label or alias of an
 entity, matched to a native column of a pair. The romanized column then becomes a
 query whose gold answer is that QID.
 
+### How 1,665 queries become 10,632 training rows
+
+Each query is turned into a six-option shortlist repeatedly, with a fresh draw of
+five distractors each time: `10,632 rows = 1,329 train-entity queries × 8
+shortlists`. The five distractors are taken from the retriever's own top-50 for
+that query (the hard cases, not random noise) and the gold entity is always one of
+the six options, at a shuffled position. Rows whose prompt and answer repeat
+exactly are dropped. The 336 rows that are not training rows are the sealed
+holdout: `336 rows = 336 holdout-entity queries × 1 shortlist`, built the same way
+but with the top-five retriever distractors taken in rank order and no shuffling,
+so the sealed set is deterministic and re-derives to the same SHA-256. 1,329 + 336
+= 1,665, and 667 + 167 = 834 entities: every query is used exactly once, either
+to train or to test.
+
 Two honesty rules are enforced in code, not prose:
 
 * Latin-only native forms are skipped, so the English label cannot sneak into the
@@ -87,8 +135,12 @@ Two honesty rules are enforced in code, not prose:
   synthetic and reported separately from the natural slice.
 * **No generated rows.** Nothing here was produced by an LLM or by augmentation.
   Rows are pairs taken from a real corpus and joined to a real entity table.
-* **No train/eval split baked into the files.** Splits are entity-disjoint and are
-  produced by `naam.split`, with the holdout sealed by SHA before training.
+* **No hidden or extra split.** The split *is* in the files, and it is the only
+  one: `train_sft.jsonl` (667 entities, 1,329 queries, 10,632 rows) and
+  `holdout_rerank.jsonl` (167 entities, 336 rows, with `holdout_seal.json` holding
+  its SHA-256). A second, differently seeded splitting is not shipped, because a
+  published alternative split would be one more place for a score to be chosen
+  after the fact.
 
 ## Rebuilding
 

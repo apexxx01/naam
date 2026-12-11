@@ -1,7 +1,9 @@
 # Submission — Adaptive Intelligence Challenge
 
-Draft v1, 9 Dec 2026. Copy the sections below into the HackCulture form.
-Replace every `TBD` link after the Hugging Face and Kaggle uploads exist.
+Draft v2, 11 Dec 2026. Copy the sections below into the HackCulture form.
+All four release links are live and verified. The form asks for a brief
+description, the Kaggle link, the Hugging Face link, and optionally the GitHub
+repository and a social post link.
 
 ---
 
@@ -74,7 +76,7 @@ The finding that matters beyond this entry is the negative one: a careful determ
 - Model on Hugging Face: https://huggingface.co/theundisputedgoat/naam-rerank
 - Dataset and data card on Hugging Face: https://huggingface.co/datasets/theundisputedgoat/naam-indic-entity-resolution
 - Kaggle dataset: https://www.kaggle.com/datasets/apex001/naam-indic-entity-resolution
-- Kaggle model: TBD
+- Kaggle model: https://www.kaggle.com/models/apex001/naam-rerank
 
 ## Reproducibility
 
