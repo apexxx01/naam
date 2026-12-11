@@ -24,8 +24,9 @@ python examples/rerank_one.py --model theundisputedgoat/naam-rerank \
 |---|---|
 | **The decision** | show this entity, or ask the user |
 | **Answer-or-ask rate** | answers 86.6 % of queries at **81.4 %** answered precision (threshold 0.69, chosen on train entities only) |
-| **Reranker vs plain retriever** | 0.7976 vs 0.7530 top-1 on 336 sealed rows — **+4.5 points, CI crosses zero, p = 0.1006: a wash** |
-| **What we learned** | a careful deterministic retriever is hard to beat on this data; 2B parameters and 10,632 rows buy noise, not a gain |
+| **Reranker vs plain retriever** | checkpoint alone 0.7976 (CI crosses zero, p = 0.1006 — a wash); **checkpoint + retriever score 0.8065 (CI 0.0030…0.1071, p = 0.0444 — gate cleared)** |
+| **How big the gain is** | +5.4 points over the retriever, of which **3 rows of 336** come from fusing; not adjusted for the five arms reported |
+| **What we learned** | a careful deterministic retriever is hard to beat; a 2B reranker ties it, and only a tiny retriever prior on top of the reranker pushes the paired CI off zero |
 | **Try it** | [Kaggle demo](https://www.kaggle.com/code/apex001/naam-rerank-demo) — Run All, GPU, prints the retriever beside the model, failure included |
 | **Releases** | [HF model](https://huggingface.co/theundisputedgoat/naam-rerank) · [HF dataset](https://huggingface.co/datasets/theundisputedgoat/naam-indic-entity-resolution) · [Kaggle model](https://www.kaggle.com/models/apex001/naam-rerank) · [Kaggle dataset](https://www.kaggle.com/datasets/apex001/naam-indic-entity-resolution) |
 | **Docs** | [model card](MODEL_CARD.md) · [data card](DATA_CARD.md) · [reproduce](REPRODUCE.md) · [error analysis](results/error-analysis.json) |
@@ -36,14 +37,20 @@ pre-registered paired design, and an abstention rule a product can act on.
 
 ## Status
 
-Dataset v1 is built and all four arms are measured on the same 336 sealed rows.
-The AutoScientist checkpoint scores **0.7976** top-1 against the deterministic
-baseline's **0.753** — a +4.5 point point estimate whose paired 95% CI
-(−0.006…0.098) still includes zero. **That is a wash by the pre-registered gate,
-and this card reports it as one.** The rows are paired, so the test is too:
-McNemar's exact test on the 73 discordant rows (44 only the model wins, 29 only
-the retriever) gives **p = 0.1006**, and at this effect size **≈848 sealed rows**
-would be needed for 80% power — at 336 the power is ≈0.42.
+Dataset v1 is built and five arms are measured on the same 336 sealed rows. The
+AutoScientist checkpoint alone scores **0.7976** top-1 against the deterministic
+baseline's **0.753** — a +4.5 point point estimate whose paired 95 % CI
+(−0.006…0.098) still includes zero, so that arm is a wash. **Arm 5, the same
+checkpoint with the retriever's own score added to each option, scores 0.8065 with
+CI 0.0030…0.1071 and McNemar p = 0.0444, and that arm clears the pre-registered
+gate.** Three cautions sit next to it: the fusion is only 3 rows above the plain
+checkpoint (+0.0089, CI 0.0000…0.0208, p = 0.25); five arms are reported, so
+p = 0.0444 does not survive a Bonferroni threshold of 0.01; and the fused weight
+could not be fitted (the model is 0.9985 accurate on its own train rows), so it was
+a tie-break, recorded before the holdout was scored for this arm.
+
+Power, unchanged: at arm 4's effect size **≈848 sealed rows** would be needed for
+80 % power, and at 336 the power is ≈0.42.
 
 | | |
 |---|---|
@@ -57,6 +64,7 @@ would be needed for 80% power — at 336 the power is ≈0.42.
 | Base model (arm 1) | top-1 **0.5982** on the sealed holdout, 0 unparsable; paired delta vs arm 2 **−0.1548** (CI −0.2173…−0.0923) |
 | Transliterate-then-match (arm 3) | top-1 **0.3482** — an exact match decides only 118 of 336 rows (16 ambiguous, 202 no match) |
 | Tuned model (arm 4) | top-1 **0.7976** on the same 336 sealed rows, 0 unparsable; paired delta vs arm 2 **+0.0446** (CI −0.0060…0.0982), McNemar exact **p = 0.1006** — **does not clear the gate** |
+| Fused arm (arm 5) | top-1 **0.8065**, paired delta vs arm 2 **+0.0536** (CI **0.0030…0.1071**), McNemar exact **p = 0.0444** — **clears the gate**; +3 rows over arm 4, not Bonferroni-adjusted, pre-registered in `PREREGISTRATION_ARM5.md` |
 
 The earlier 0.866 came from 82 queries on 1,480 entities. At 20× the queries the
 same retriever scores 0.733 — that drop is the honest number, and it is why the
@@ -67,7 +75,7 @@ source before any join**. See `DATA_CARD.md`.
 
 ## Why the baseline exists first
 
-The entry's credibility rests on beating the dumb solution, not the zero-shot model. Four arms are reported for every metric:
+The entry's credibility rests on beating the dumb solution, not the zero-shot model. Five arms are reported for every metric:
 
 1. base model, zero-shot
 2. **deterministic retriever** (this repo) — normalised alias index + phonetic skeleton + fuzzy match

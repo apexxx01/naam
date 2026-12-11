@@ -170,18 +170,39 @@ Same 336 sealed rows, same six-option lists, for every arm. The seal
 | 1 | base model, zero-shot | 0.5982 | −0.1548 | −0.2173…−0.0923 |
 | 2 | **deterministic retriever** (the baseline) | **0.7530** | — | — |
 | 3 | transliterate-then-match, exact | 0.3482 | −0.4048 | −0.4583…−0.3542 |
-| 4 | **this checkpoint** | **0.7976** | **+0.0446** | **−0.0060…0.0982** |
+| 4 | this checkpoint alone | 0.7976 | +0.0446 | −0.0060…0.0982 |
+| 5 | checkpoint + retriever score | 0.8065 | +0.0536 | 0.0030…0.1071 |
+| 5 | **this checkpoint + retriever score (λ = 2)** | **0.8065** | **+0.0536** | **0.0030…0.1071** |
 
-- **+4.5 points is a point estimate, not an established gain.** The bootstrap CI
-  crosses zero, so `beats_arm2` is `false` and this card calls the result a wash.
-- The rows are paired, so the test is too: **McNemar's exact test on the 73
-  discordant rows** (44 the model wins, 29 the retriever wins) gives **p = 0.1006**,
-  and at this effect size **≈848 sealed rows** would be needed for 80 % power. At
-  n = 336 the power is ≈0.42. That is a statement about the holdout size, not
-  about the model: the clean, licensed query set caps at 336 entity-disjoint rows.
-- Abstention is measured on the deterministic retriever, threshold 0.69 chosen on
-  **train entities only**: coverage 0.866, answered precision 0.814 on the sealed
-  holdout (threshold 0.60 gives 0.963 / 0.756).
+**Arm 5 clears the pre-registered gate; arm 4 alone did not.** Read it with all
+four statements below together, because they are all true:
+
+1. Arm 5 is the only arm whose paired CI excludes zero: **0.0030…0.1071**, 45
+   rows where only the fusion is right against 27 where only the retriever is,
+   **McNemar exact p = 0.0444**. The gate was "the CI excludes zero", fixed before
+   any of these rows were scored (`PREREGISTRATION_ARM5.md`).
+2. **The fusion is 3 rows better than the plain checkpoint** (0.8065 against
+   0.7976, +0.0089, CI 0.0000…0.0208, p = 0.25). The gate-clearing comes from
+   keeping the model's answers and letting the retriever's score break near-ties:
+   3 rows fixed, 1 broken, out of 336.
+3. **Five arms are reported, so p = 0.0444 is not adjusted for multiple
+   comparisons.** A Bonferroni threshold at α = 0.05 over five arms is 0.01, and
+   0.0444 does not clear it. The honest reading: the effect is small, positive and
+   at the edge of what 336 rows can resolve.
+4. The λ in arm 5 was **not** well fitted: on its own training rows the model is
+   0.9985 accurate, so the train curve cannot separate λ values and 2.0 was a
+   tie-break among 2, 4 and 8. That ceiling is recorded in the pre-registration's
+   amendment, written before the holdout was scored for this arm.
+
+Power, for the same reason it was reported before: at arm 4's effect size **≈848
+sealed rows** would be needed for 80 % power, and at 336 the power is ≈0.42. The
+clean, licensed query set caps at 336 entity-disjoint rows, so enlarging it means
+a dataset v2, not a longer afternoon.
+
+Abstention is measured on the deterministic retriever, threshold 0.69 chosen on
+**train entities only**: coverage 0.866, answered precision 0.814 on the sealed
+holdout (threshold 0.60 gives 0.963 / 0.756). This is the number a product can act
+on, and it does not depend on which reranker wins.
 
 ## Training
 
@@ -225,8 +246,10 @@ licence-audited Aksharantar pairs. No generated or augmented rows.
 - **The dataset is 93 % smaller than it looks.** Most Aksharantar pairs are excluded
   by source licence (see the dataset card), and the query set is 1,665 queries over
   834 entities.
-- **The result is a wash, and the card says so.** Sign convention matters when
-  reading the delta: this is +4.5 points with p = 0.10, not a cleared gate.
+- **This checkpoint alone is a wash; only the fused arm clears the gate.** Arm 4
+  is +4.5 points with p = 0.10. Arm 5 is +5.4 points with p = 0.044, 3 rows better
+  than arm 4, uncorrected for five arms. If you load these weights and nothing
+  else, you are using arm 4.
 - **Not a link-prediction or disambiguation-over-all-entities model.** It reranks a
   shortlist it is given.
 

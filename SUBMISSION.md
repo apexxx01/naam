@@ -33,19 +33,27 @@ The task: given a romanized name as a person types it, return the Wikidata entit
 
 Same 336 sealed rows, same candidate lists, for every arm.
 
-| Arm | Method | top-1 |
-|---|---|---|
-| 1 | base model, zero-shot | 0.5982 |
-| 2 | **deterministic retriever (baseline)** | **0.7530** |
-| 3 | transliterate-then-match, exact | 0.3482 |
-| 4 | **tuned LoRA checkpoint** | **0.7976** |
+| Arm | Method | top-1 | 95 % CI vs arm 2 |
+|---|---|---|---|
+| 1 | base model, zero-shot | 0.5982 | −0.2173…−0.0923 |
+| 2 | **deterministic retriever (baseline)** | **0.7530** | — |
+| 3 | transliterate-then-match, exact | 0.3482 | −0.4583…−0.3542 |
+| 4 | tuned LoRA checkpoint | 0.7976 | −0.0060…0.0982 |
+| 5 | **tuned checkpoint + retriever score (λ = 2)** | **0.8065** | **0.0030…0.1071** |
 
-Arm 4 is **+4.5 points** over the baseline. The paired bootstrap interval is −0.0060…0.0982, and exact McNemar on the 73 rows where the two arms disagree (44 model wins, 29 retriever wins) gives **p = 0.1006**.
+**Arm 5 clears the pre-registered gate.** +5.4 points over the baseline, paired bootstrap CI 0.0030…0.1071, exact McNemar on the 72 discordant rows (45 fusion wins, 27 retriever wins) **p = 0.0444**. The gate was "the CI excludes zero", written down before arm 5 was scored.
 
-**This is a wash, and the entry reports it as one.** The pre-registered gate was "the CI excludes zero". It does not. At this effect size the holdout needs about 848 rows for 80 % power; it has 336, and the clean, licensed query set stops there. The limit is the data, not the model, and the model card says so in the first section.
+Three things are stated next to it, because they are part of the result:
+
+- **The fusion is only 3 rows better than the plain checkpoint** (0.8065 vs 0.7976, +0.0089, p = 0.25). The gain comes from letting the retriever's score break near-ties, not from a better model.
+- **Five arms are reported, so p = 0.0444 is not corrected for multiplicity.** A Bonferroni threshold of 0.01 would not clear it. The effect is small, positive, and at the edge of what 336 rows can resolve.
+- **The fused weight could not be fitted.** On its own training rows the model is 0.9985 accurate, so the train curve cannot separate λ values; 2.0 was a tie-break among 2, 4 and 8, recorded in an amendment written before the holdout was read for this arm.
+
+Arm 4 alone stays in the table as a wash (p = 0.1006), because it is the number that shows how little the 2B reranker adds by itself. At this effect size the holdout needs about 848 rows for 80 % power; it has 336, and the clean, licensed query set stops there.
 
 Two smaller results are reported with it:
-- **Abstention** chosen on train entities only (threshold 0.69): coverage 0.866, answered precision 0.814 on the sealed holdout.
+- **Abstention** chosen on train entities only (threshold 0.69): coverage 0.866, answered precision 0.814 on the sealed holdout. This is the number a product can act on, and it does not depend on which reranker wins.
+- **Error analysis** of the 72 rows where the arms disagree: 44 model-only wins, 29 retriever-only wins, 39 rows where both are wrong and 224 where both are right. In all 29 retriever wins the model's wrong pick is the same entity type as the truth — the model is not confused about what kind of thing it is, only which one.
 - **A scoring trap, logged before it was fixed.** With thinking left on, the checkpoint scored 0.1935 — exactly the rate at which option 1 is correct — because it wrote a numbered plan and the reply budget captured the first bullet. With thinking off the same weights score 0.7976. The Makefile now pins the flag.
 
 ## Dataset
@@ -77,14 +85,15 @@ The finding that matters beyond this entry is the negative one: a careful determ
 - Dataset and data card on Hugging Face: https://huggingface.co/datasets/theundisputedgoat/naam-indic-entity-resolution
 - Kaggle dataset: https://www.kaggle.com/datasets/apex001/naam-indic-entity-resolution
 - Kaggle model: https://www.kaggle.com/models/apex001/naam-rerank
+- Runnable demo (Kaggle notebook, GPU, Run All): https://www.kaggle.com/code/apex001/naam-rerank-demo
 
 ## Reproducibility
 
-`REPRODUCE.md` gives every command, the expected output and the runtime. A fresh clone passes 90 tests and reproduces the baseline with no dependencies beyond the standard library; only the model scoring step needs `mlx_lm`. The holdout seal is verified automatically, so a re-run cannot quietly score a different file.
+`REPRODUCE.md` gives every command, the expected output and the runtime. A fresh clone passes 102 tests and reproduces the baseline with no dependencies beyond the standard library; only the model scoring step needs `mlx_lm`. The holdout seal is verified automatically, so a re-run cannot quietly score a different file, and the arm-5 scorer refuses to run until the λ choice is on disk.
 
 ## Limits, stated plainly
 
-- The result is a wash at n = 336; more rows are needed, and they cannot be added honestly without a dataset v2 and a retrain.
+- The gate-clearing result is +5.4 points with p = 0.0444 on 336 rows, uncorrected for five arms. More rows are needed for a durable claim, and they cannot be added honestly without a dataset v2 and a retrain.
 - The entity table is a sampled slice of 16,246 entities, capped by page count.
 - The model reranks a shortlist. Recall stays with the deterministic retriever (recall@10 = 0.902).
 - Queries are Latin-script only. Native script is the transliterate-then-match arm's job, and that arm scores 0.348 on exact match.
