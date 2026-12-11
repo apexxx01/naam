@@ -141,6 +141,10 @@ Two honesty rules are enforced in code, not prose:
   its SHA-256). A second, differently seeded splitting is not shipped, because a
   published alternative split would be one more place for a score to be chosen
   after the fact.
+* **One field that looks like a split and is not.** `queries.jsonl` carries a
+  `split` column (`train` / `test` / `valid`). It comes from the upstream
+  Aksharantar pair and has nothing to do with the entity-disjoint split used for
+  training and evaluation. Ignore it; use the two files above.
 
 ## Rebuilding
 

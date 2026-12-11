@@ -194,6 +194,21 @@ four statements below together, because they are all true:
    tie-break among 2, 4 and 8. That ceiling is recorded in the pre-registration's
    amendment, written before the holdout was scored for this arm.
 
+Per language, arm 5, on the same rows (the language comes from the source pair that
+supplied the query):
+
+| Language | rows | retriever | checkpoint | fused | fused 95 % CI |
+|---|---|---|---|---|---|
+| Hindi | 163 | 0.712 | 0.742 | 0.761 | 0.690…0.820 |
+| Bengali | 68 | 0.676 | 0.779 | 0.779 | 0.667…0.862 |
+| Marathi | 66 | 0.833 | 0.879 | 0.879 | 0.779…0.937 |
+| Tamil | 39 | 0.923 | 0.923 | 0.923 | 0.797…0.973 |
+
+What this says: the gain is carried by Hindi and Bengali, Tamil sits at a ceiling on
+39 rows, and **no language goes backwards**. What it does not say: that any single
+language has a resolved effect. The intervals overlap everywhere, and 39 Tamil rows
+cannot support a claim either way.
+
 Power, for the same reason it was reported before: at arm 4's effect size **≈848
 sealed rows** would be needed for 80 % power, and at 336 the power is ≈0.42. The
 clean, licensed query set caps at 336 entity-disjoint rows, so enlarging it means

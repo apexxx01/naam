@@ -8,11 +8,11 @@ Last update: 11 Dec 2026, evening IST.
 
 | | |
 |---|---|
-| Judge average, round 1 | **61.7 / 100** (64 / 64 / 57) — self-run personas, see `JUDGE_ROUND_1.md` |
-| Headline result | arm 4 **0.7976** vs baseline **0.7530**, CI −0.006…0.098, p = 0.1006 — **a wash** |
-| New arm | arm 5, retriever + reranker fusion, pre-registered; selection running now |
-| Releases | HF model, HF dataset, Kaggle dataset, Kaggle model v2 — all public, links verified |
-| Tests | **102** (was 90; +3 example, +9 fusion) |
+| Judge average | round 1 **61.7** → round 2 **73.0** (79 / 69 / 71), self-run personas |
+| Headline result | arm 5 **0.8065** vs baseline **0.7530**, CI **0.0030…0.1071**, p = 0.0444 — **gate cleared**; arm 4 alone is a wash |
+| Honest caveats with it | +3 rows over arm 4; five arms, no Bonferroni; fused weight was a tie-break |
+| Releases | HF model, HF dataset, Kaggle dataset, Kaggle model v2, Kaggle demo — all public |
+| Tests | **102** (was 90) |
 | Deadline | 17 Dec 2026 23:59 IST; plan: polish Sun 13, submit Mon 14 |
 
 ## Done
@@ -28,17 +28,23 @@ Last update: 11 Dec 2026, evening IST.
 - Kaggle demo kernel pushed (v1) — `apex001/naam-rerank-demo`, GPU, uses the
   attached Kaggle model, shows retriever beside the model, includes one failure.
 
-## Running now
+## Done, second batch
 
-- Arm 5 λ selection on 1,329 train rows (model log-probs, MLX, ~1 h).
+- `9f6e739` — Kaggle demo kernel, error analysis, arm-5 selection. Demo v2 runs
+  green: `vaaranasi` → 2 on both arms, `swigy` → 3 on both, `sarnath` → no correct
+  option and the model answers 4 anyway. That run also verified the `transformers`
+  snippet from the model card on a T4.
+- `ab5653d` — arm 5 scored once: 0.8065, CI 0.0030…0.1071, p = 0.0444, **gate
+  cleared**; +3 rows over arm 4; not Bonferroni-corrected; λ could not be fitted
+  (0.9985 on its own train rows) and that ceiling was recorded before scoring.
+- Per-language results, REPRODUCE §8–9, `results/per-language.json`.
 
 ## Next
 
-1. Score arm 5 on the sealed holdout **once**; report whatever it says.
-2. Watch the Kaggle demo run; fix and re-push if it fails.
-3. Abstention-first framing in README and card; one-screen "what we learned".
-4. Error analysis of the 44 vs 29 discordant rows.
-5. Visualize — needs Apex to log in (see Apex must do).
+1. Visualize — blocked on Apex's Adaption login. Nothing else can substitute.
+2. Social post (optional field, free reach).
+3. Judge round 3 after the above, or Sunday evening.
+4. Submit the form.
 
 ## Apex must do
 

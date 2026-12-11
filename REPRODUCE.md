@@ -12,7 +12,7 @@ and the expected output is stated next to it. Times are for an M-series laptop.
 
 ```bash
 git clone https://github.com/apexxx01/naam.git && cd naam
-make test        # ~40 tests OK, includes a fixture smoke eval
+make test        # 102 tests OK, includes a fixture smoke eval
 make eval        # fixtures only: retrieval@1 0.9583
 ```
 
@@ -165,6 +165,57 @@ Expected: `(44, 29) 0.1006 0.4222 848`.
 The three functions have unit tests (`naam/tests/test_paired.py`) that pin the
 published numbers: 44/29 discordant, p = 0.1006, power ≈ 0.42 at n = 336 and
 ≈848 rows for 80 % power.
+
+## 8. Arm 5 (retriever + reranker fusion) (~10 min)
+
+Two steps, in this order, because the second refuses to run without the first
+(`PREREGISTRATION_ARM5.md`).
+
+```bash
+# 8a. fit lambda on train entities only: 3 min of forward passes
+PYTHONPATH=src python3 -m naam.fusion --select
+
+# 8b. score the sealed holdout once
+PYTHONPATH=src python3 -m naam.fusion --score --json results/arm5-fusion.json
+```
+
+Expected `results/fusion-lambda.json`: `chosen_lambda` 2.0, in-sample accuracy
+0.9985 at λ = 0, 0.9992 at λ = 2 (a ceiling, not a fit).
+
+Expected `results/arm5-fusion.json`:
+
+```json
+{"arm5_top1_accuracy": 0.8065, "arm2_top1_accuracy": 0.753,
+ "delta_vs_arm2": 0.0536, "delta_ci95": [0.003, 0.1071], "beats_arm2": true,
+ "discordant": {"fused_only": 45, "arm2_only": 27, "net": 18},
+ "mcnemar_exact_p": 0.0444,
+ "versus_arm4": {"delta_vs_arm4": 0.0089, "beats_arm4": false}}
+```
+
+## 9. The single example and the demo
+
+```bash
+python examples/rerank_one.py --model theundisputedgoat/naam-rerank \
+    --query vaaranasi \
+    --candidate "Sarnath [Q324394] (cities)" --candidate "Varanasi [Q79980] (cities)" \
+    --candidate "Varanasi district [Q1321140] (districts)" \
+    --candidate "Ramnagar [Q1749044] (cities)" --candidate "Banaras [Q108402937] (films)"
+# -> 2    (about 5 s on an M-series laptop)
+```
+
+`tests/test_rerank_example.py` asserts that the script's prompt is byte-identical
+to `train_export.TEMPLATE`, so the published example asks the trained question.
+
+The demo is a Kaggle script kernel pushed from this repo:
+
+```bash
+kaggle kernels push -p demo/kaggle     # apex001/naam-rerank-demo, GPU, ~1 min
+```
+
+It prints the model's pick and the retriever's pick on the same shortlists, with
+one row where no option is correct. Verified output (12 Dec 2026): `vaaranasi` →
+option 2 on both, `swigy` → option 3 on both, `sarnath` → no correct answer, model
+answers 4 anyway.
 
 ## Why the holdout is 336 rows and not 1,000
 
