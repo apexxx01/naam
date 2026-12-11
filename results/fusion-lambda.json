@@ -1,0 +1,30 @@
+{
+  "chosen_lambda": 2.0,
+  "in_sample_accuracy": {
+    "0": 0.9985,
+    "0.5": 0.9985,
+    "1": 0.9985,
+    "2": 0.9992,
+    "4": 0.9992,
+    "8": 0.9992,
+    "16": 0.9985,
+    "32": 0.9684
+  },
+  "cv_accuracy_by_entity": {
+    "0": 0.9985,
+    "0.5": 0.9985,
+    "1": 0.9985,
+    "2": 0.9992,
+    "4": 0.9992,
+    "8": 0.9992,
+    "16": 0.9985,
+    "32": 0.9684
+  },
+  "cv_chosen_lambda": 2.0,
+  "cv_folds": 5,
+  "rows": 1329,
+  "entities": 667,
+  "flat": false,
+  "model": "artifacts/naam-rerank-fused",
+  "trained_on": "train entities only, one shortlist per query"
+}

@@ -18,6 +18,22 @@ python examples/rerank_one.py --model theundisputedgoat/naam-rerank \
 # -> 2
 ```
 
+## In one screen
+
+| | |
+|---|---|
+| **The decision** | show this entity, or ask the user |
+| **Answer-or-ask rate** | answers 86.6 % of queries at **81.4 %** answered precision (threshold 0.69, chosen on train entities only) |
+| **Reranker vs plain retriever** | 0.7976 vs 0.7530 top-1 on 336 sealed rows — **+4.5 points, CI crosses zero, p = 0.1006: a wash** |
+| **What we learned** | a careful deterministic retriever is hard to beat on this data; 2B parameters and 10,632 rows buy noise, not a gain |
+| **Try it** | [Kaggle demo](https://www.kaggle.com/code/apex001/naam-rerank-demo) — Run All, GPU, prints the retriever beside the model, failure included |
+| **Releases** | [HF model](https://huggingface.co/theundisputedgoat/naam-rerank) · [HF dataset](https://huggingface.co/datasets/theundisputedgoat/naam-indic-entity-resolution) · [Kaggle model](https://www.kaggle.com/models/apex001/naam-rerank) · [Kaggle dataset](https://www.kaggle.com/datasets/apex001/naam-indic-entity-resolution) |
+| **Docs** | [model card](MODEL_CARD.md) · [data card](DATA_CARD.md) · [reproduce](REPRODUCE.md) · [error analysis](results/error-analysis.json) |
+
+The result is a wash and the entry says so everywhere. The parts that are not a
+wash: the licence audit that removed 93 % of the source rows before any join, the
+pre-registered paired design, and an abstention rule a product can act on.
+
 ## Status
 
 Dataset v1 is built and all four arms are measured on the same 336 sealed rows.

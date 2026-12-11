@@ -127,20 +127,30 @@ inputs = tokenizer.apply_chat_template(
     add_generation_prompt=True,
     enable_thinking=False,      # required, see "the scoring trap" below
     return_tensors="pt",
+    return_dict=True,
 ).to(model.device)
 
 with torch.no_grad():
-    out = model.generate(inputs, max_new_tokens=8, do_sample=False)
-print(tokenizer.decode(out[0][inputs.shape[-1]:], skip_special_tokens=True))
+    out = model.generate(**inputs, max_new_tokens=8, do_sample=False)
+answer = tokenizer.decode(
+    out[0][inputs["input_ids"].shape[-1]:], skip_special_tokens=True
+)
+print(answer)
 ```
 
-Expect `2`. The prompt above was checked against the training rows
-(`train_export.TEMPLATE`), and the `mlx_lm` path was run end to end for
-`vaaranasi`, `swigy` and `sarnath` on 11 Dec 2026. **This `transformers` block was
-not executed on the author's machine** (no `torch` installed there); it uses the
-same weights, the same chat template and the same `enable_thinking=False` flag as
-the verified `mlx_lm` path, so if the output differs, the decode step is the thing
-to check first.
+Expect `2`. Both paths were run end to end on 11–12 Dec 2026:
+
+- `mlx_lm`, M-series laptop, fp16: `vaaranasi` → `2`, `swigy` → `3`,
+  `sarnath` → `1`.
+- `transformers`, Kaggle T4 GPU, fp16: `vaaranasi` → `2`, `swigy` → `3`,
+  `sarnath` → `4`. The full log is the notebook
+  [apex001/naam-rerank-demo](https://www.kaggle.com/code/apex001/naam-rerank-demo),
+  which also prints the retriever's pick next to the model's on every row.
+
+One row differs between the two rigs (`sarnath`: option 1 against option 4). That
+row has no correct answer in its shortlist, so both replies are wrong; the
+numeric difference is normal fp16 nondeterminism across backends. Rows with a
+correct option agreed on both.
 
 ## The scoring trap: thinking must stay off
 

@@ -155,9 +155,13 @@ def _worker(args) -> int:
             )
             ids = tokenizer.encode(prompt)
             logits = model(mx.array([ids]))
-            last = [float(v) for v in logits[0, -1]]
+            # Take only the six number tokens. Converting the whole 150k-wide
+            # row to Python floats costs seconds per row and changes nothing.
+            last = logits[0, -1]
             picked = [
-                last[number_ids[option]] if number_ids[option] is not None else -math.inf
+                float(last[number_ids[option]])
+                if number_ids[option] is not None
+                else -math.inf
                 for option in range(1, OPTIONS + 1)
             ]
             handle.write(json.dumps({"logits": picked}) + "\n")
@@ -209,10 +213,10 @@ def training_records(train_sft: Path, entities: Path, model: str, args) -> list[
         if not line.strip():
             continue
         row = json.loads(line)
-        gold = row["gold_qid"]
-        if gold in seen:
+        query = parse_query(row["prompt"])
+        if query in seen:
             continue  # one shortlist per query: the 8 draws add no information
-        seen.add(gold)
+        seen.add(query)
         rows.append(row)
 
     index = build_index(load_entities(entities))
@@ -222,13 +226,16 @@ def training_records(train_sft: Path, entities: Path, model: str, args) -> list[
         probs = softmax(values)
         logp = [math.log(p) if p > 0 else -1e9 for p in probs]
         option_qids = _option_qids(row["prompt"])
-        gold = row["gold_qid"]
-        if gold not in option_qids:
+        # The training file stores the answer as an option number, so the gold
+        # entity is read back from the prompt rather than trusted twice.
+        answer = int(row["completion"])
+        if not 1 <= answer <= len(option_qids):
             continue
+        gold = option_qids[answer - 1]
         records.append(
             {
                 "entity": gold,
-                "gold": option_qids.index(gold),
+                "gold": answer - 1,
                 "logp": logp,
                 "ret": retriever_scores(index, parse_query(row["prompt"]), option_qids),
             }

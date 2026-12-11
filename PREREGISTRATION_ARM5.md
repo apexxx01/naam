@@ -41,6 +41,30 @@ One scalar, λ, from the grid `{0, 0.5, 1, 2, 4, 8, 16, 32}`.
   split** as well as the in-sample number, so the reader can see how much of the
   selection is memorisation. If the CV curve is flat, that is reported as flat.
 
+## Amendment 1, written before the holdout was scored for this arm
+
+Added after the λ selection ran on train rows and **before** any arm-5 holdout
+score existed. It changes no rule; it records what the selection found, because
+the finding is itself evidence.
+
+| λ | 0 | 0.5 | 1 | 2 | 4 | 8 | 16 | 32 |
+|---|---|---|---|---|---|---|---|---|
+| in-sample accuracy | 0.9985 | 0.9985 | 0.9985 | 0.9992 | 0.9992 | 0.9992 | 0.9985 | 0.9684 |
+| entity-disjoint CV | 0.9985 | 0.9985 | 0.9985 | 0.9992 | 0.9992 | 0.9992 | 0.9985 | 0.9684 |
+
+**Ceiling effect.** At λ = 0 the model already scores 0.9985 on the 1,329 train
+rows it was trained on, so the curve has almost no room to separate λ values and
+the "best" λ (2.0) is a 1-row tie-break. The entity-disjoint CV does not help:
+the folds hold out entities, but the prompts are ones the model already saw.
+
+Two consequences, both stated before seeing the holdout:
+
+1. The arm is scored exactly as pre-registered, with λ = 2.0, and the ceiling is
+   reported next to the result. It is **not** a well-fitted weight.
+2. The ceiling is evidence about the model, not about the fusion: 0.9985 on train
+   rows against 0.7976 on unseen entities is a memorisation gap of ~20 points.
+   That is the most likely reason a 2B model on 10,632 rows only ties a retriever.
+
 ## What is scored, and how often
 
 The 336-row sealed holdout, **once**, with the λ fixed by the rule above and no

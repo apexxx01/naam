@@ -1,0 +1,606 @@
+{
+  "holdout_seal": "5030a618bc214540f909e64becd6933eb98b523f1b75b78af614fb8c0f9c3092",
+  "model_only_wins": [
+    {
+      "query": "rohtash",
+      "gold": "Rohtas district (districts)",
+      "retriever": "Rohtak (cities)",
+      "model": "Rohtas district (districts)",
+      "same_type_wrong": false,
+      "duplicate_labels": false
+    },
+    {
+      "query": "measure",
+      "gold": "Major (films)",
+      "retriever": "M. Umesh Rao (politicians)",
+      "model": "Major (films)",
+      "same_type_wrong": false,
+      "duplicate_labels": false
+    },
+    {
+      "query": "garui",
+      "gold": "Gauri (films)",
+      "retriever": "Goru (films)",
+      "model": "Gauri (films)",
+      "same_type_wrong": true,
+      "duplicate_labels": false
+    },
+    {
+      "query": "ghauri",
+      "gold": "Gauri (films)",
+      "retriever": "Goru (films)",
+      "model": "Gauri (films)",
+      "same_type_wrong": true,
+      "duplicate_labels": false
+    },
+    {
+      "query": "guari",
+      "gold": "Gauri (films)",
+      "retriever": "Goru (films)",
+      "model": "Gauri (films)",
+      "same_type_wrong": true,
+      "duplicate_labels": false
+    },
+    {
+      "query": "juganoo",
+      "gold": "Jugnu (films)",
+      "retriever": "Jaigaon (cities)",
+      "model": "Jugnu (films)",
+      "same_type_wrong": false,
+      "duplicate_labels": false
+    },
+    {
+      "query": "juganuu",
+      "gold": "Jugnu (films)",
+      "retriever": "Jaigaon (cities)",
+      "model": "Jugnu (films)",
+      "same_type_wrong": false,
+      "duplicate_labels": false
+    },
+    {
+      "query": "vafa",
+      "gold": "Wafaa (films)",
+      "retriever": "Vaira (films)",
+      "model": "Wafaa (films)",
+      "same_type_wrong": true,
+      "duplicate_labels": false
+    },
+    {
+      "query": "sevoke",
+      "gold": "Sewak (films)",
+      "retriever": "Seclore (companies)",
+      "model": "Sewak (films)",
+      "same_type_wrong": false,
+      "duplicate_labels": false
+    },
+    {
+      "query": "shahib",
+      "gold": "Saaheb (films)",
+      "retriever": "Saheb (films)",
+      "model": "Saaheb (films)",
+      "same_type_wrong": true,
+      "duplicate_labels": false
+    },
+    {
+      "query": "basmala",
+      "gold": "Bismillah (films)",
+      "retriever": "Amala (films)",
+      "model": "Bismillah (films)",
+      "same_type_wrong": true,
+      "duplicate_labels": false
+    },
+    {
+      "query": "mikhail",
+      "gold": "Michael (films)",
+      "retriever": "Makal (films)",
+      "model": "Michael (films)",
+      "same_type_wrong": true,
+      "duplicate_labels": false
+    },
+    {
+      "query": "kudarata",
+      "gold": "Kudrat (films)",
+      "retriever": "Kudrat (films)",
+      "model": "Kudrat (films)",
+      "same_type_wrong": true,
+      "duplicate_labels": true
+    },
+    {
+      "query": "kudrath",
+      "gold": "Kudrat (films)",
+      "retriever": "Kudrat (films)",
+      "model": "Kudrat (films)",
+      "same_type_wrong": true,
+      "duplicate_labels": true
+    },
+    {
+      "query": "chandramukhi",
+      "gold": "Chandramukhi (films)",
+      "retriever": "Chandramukhi (films)",
+      "model": "Chandramukhi (films)",
+      "same_type_wrong": true,
+      "duplicate_labels": true
+    },
+    {
+      "query": "nakhon",
+      "gold": "Nagaon (cities)",
+      "retriever": "Akon (films)",
+      "model": "Nagaon (cities)",
+      "same_type_wrong": false,
+      "duplicate_labels": false
+    },
+    {
+      "query": "tanishk",
+      "gold": "Tanishq (companies)",
+      "retriever": "Tania Soki (politicians)",
+      "model": "Tanishq (companies)",
+      "same_type_wrong": false,
+      "duplicate_labels": false
+    },
+    {
+      "query": "partapgarh",
+      "gold": "Pratapgarh district (districts)",
+      "retriever": "Bargarh district (districts)",
+      "model": "Pratapgarh district (districts)",
+      "same_type_wrong": true,
+      "duplicate_labels": false
+    },
+    {
+      "query": "hindalco",
+      "gold": "Hindalco Industries (companies)",
+      "retriever": "West Bengal Housing Infrastructure Development Corporation (companies)",
+      "model": "Hindalco Industries (companies)",
+      "same_type_wrong": true,
+      "duplicate_labels": false
+    },
+    {
+      "query": "daarjeeling",
+      "gold": "Darjeeling (cities)",
+      "retriever": "Darjeeling district (districts)",
+      "model": "Darjeeling (cities)",
+      "same_type_wrong": false,
+      "duplicate_labels": true
+    },
+    {
+      "query": "daarjiling",
+      "gold": "Darjeeling (cities)",
+      "retriever": "Darjeeling district (districts)",
+      "model": "Darjeeling (cities)",
+      "same_type_wrong": false,
+      "duplicate_labels": true
+    },
+    {
+      "query": "darjeeeling",
+      "gold": "Darjeeling (cities)",
+      "retriever": "Darjeeling district (districts)",
+      "model": "Darjeeling (cities)",
+      "same_type_wrong": false,
+      "duplicate_labels": true
+    },
+    {
+      "query": "darjelling",
+      "gold": "Darjeeling (cities)",
+      "retriever": "Darjeeling district (districts)",
+      "model": "Darjeeling (cities)",
+      "same_type_wrong": false,
+      "duplicate_labels": true
+    },
+    {
+      "query": "camella",
+      "gold": "Kaimla (cities)",
+      "retriever": "Chameli (films)",
+      "model": "Kaimla (cities)",
+      "same_type_wrong": false,
+      "duplicate_labels": false
+    },
+    {
+      "query": "dhanbad",
+      "gold": "Dhanbad (cities)",
+      "retriever": "Dhanbad district (districts)",
+      "model": "Dhanbad (cities)",
+      "same_type_wrong": false,
+      "duplicate_labels": false
+    },
+    {
+      "query": "karhad",
+      "gold": "Karad (cities)",
+      "retriever": "Khordha (cities)",
+      "model": "Karad (cities)",
+      "same_type_wrong": true,
+      "duplicate_labels": false
+    },
+    {
+      "query": "panhala",
+      "gold": "Panhala (cities)",
+      "retriever": "Panhala (films)",
+      "model": "Panhala (cities)",
+      "same_type_wrong": false,
+      "duplicate_labels": true
+    },
+    {
+      "query": "yavatamal",
+      "gold": "Yavatmal (cities)",
+      "retriever": "Yavatmal district (districts)",
+      "model": "Yavatmal (cities)",
+      "same_type_wrong": false,
+      "duplicate_labels": false
+    },
+    {
+      "query": "yavatmal",
+      "gold": "Yavatmal (cities)",
+      "retriever": "Yavatmal district (districts)",
+      "model": "Yavatmal (cities)",
+      "same_type_wrong": false,
+      "duplicate_labels": false
+    },
+    {
+      "query": "jaland",
+      "gold": "Jalandhar (cities)",
+      "retriever": "Jaalbandi (films)",
+      "model": "Jalandhar (cities)",
+      "same_type_wrong": false,
+      "duplicate_labels": false
+    },
+    {
+      "query": "pahwa",
+      "gold": "Pava (cities)",
+      "retriever": "aha (companies)",
+      "model": "Pava (cities)",
+      "same_type_wrong": false,
+      "duplicate_labels": false
+    },
+    {
+      "query": "pawa",
+      "gold": "Pava (cities)",
+      "retriever": "Paper Perfect Walls (companies)",
+      "model": "Pava (cities)",
+      "same_type_wrong": false,
+      "duplicate_labels": false
+    },
+    {
+      "query": "pawah",
+      "gold": "Pava (cities)",
+      "retriever": "Parakh (films)",
+      "model": "Pava (cities)",
+      "same_type_wrong": false,
+      "duplicate_labels": false
+    },
+    {
+      "query": "sileegudee",
+      "gold": "Siliguri (cities)",
+      "retriever": "Sunil Gudge (cricketers)",
+      "model": "Siliguri (cities)",
+      "same_type_wrong": false,
+      "duplicate_labels": false
+    },
+    {
+      "query": "sileeguree",
+      "gold": "Siliguri (cities)",
+      "retriever": "S. Azhagiri (politicians)",
+      "model": "Siliguri (cities)",
+      "same_type_wrong": false,
+      "duplicate_labels": false
+    },
+    {
+      "query": "bishnupur",
+      "gold": "Bishnupur (cities)",
+      "retriever": "Bishnupur district (districts)",
+      "model": "Bishnupur (cities)",
+      "same_type_wrong": false,
+      "duplicate_labels": false
+    },
+    {
+      "query": "hughli",
+      "gold": "Hooghly district (districts)",
+      "retriever": "Huli (films)",
+      "model": "Hooghly district (districts)",
+      "same_type_wrong": false,
+      "duplicate_labels": false
+    },
+    {
+      "query": "ashoknagar",
+      "gold": "Ashoknagar (cities)",
+      "retriever": "Ashokenagar Kalyangarh (cities)",
+      "model": "Ashoknagar (cities)",
+      "same_type_wrong": true,
+      "duplicate_labels": false
+    },
+    {
+      "query": "hodel",
+      "gold": "Hodal (cities)",
+      "retriever": "HDIL (companies)",
+      "model": "Hodal (cities)",
+      "same_type_wrong": false,
+      "duplicate_labels": false
+    },
+    {
+      "query": "ratlam",
+      "gold": "Ratlam (cities)",
+      "retriever": "Ratlam district (districts)",
+      "model": "Ratlam (cities)",
+      "same_type_wrong": false,
+      "duplicate_labels": false
+    },
+    {
+      "query": "diu",
+      "gold": "University of Delhi (universities)",
+      "retriever": "Doo (films)",
+      "model": "University of Delhi (universities)",
+      "same_type_wrong": false,
+      "duplicate_labels": false
+    },
+    {
+      "query": "bary",
+      "gold": "Bari (cities)",
+      "retriever": "Baby (films)",
+      "model": "Bari (cities)",
+      "same_type_wrong": false,
+      "duplicate_labels": false
+    },
+    {
+      "query": "bury",
+      "gold": "Bari (cities)",
+      "retriever": "Blurr (films)",
+      "model": "Bari (cities)",
+      "same_type_wrong": false,
+      "duplicate_labels": false
+    },
+    {
+      "query": "basirhat",
+      "gold": "Basirhat (cities)",
+      "retriever": "Basirhat district (districts)",
+      "model": "Basirhat (cities)",
+      "same_type_wrong": false,
+      "duplicate_labels": false
+    }
+  ],
+  "retriever_only_wins": [
+    {
+      "query": "jalor",
+      "gold": "Ajmer (cities)",
+      "retriever": "Ajmer (cities)",
+      "model": "Jalore (cities)",
+      "same_type_wrong": true,
+      "duplicate_labels": true
+    },
+    {
+      "query": "karnavati",
+      "gold": "Ahmedabad (cities)",
+      "retriever": "Ahmedabad (cities)",
+      "model": "Amravati (cities)",
+      "same_type_wrong": true,
+      "duplicate_labels": false
+    },
+    {
+      "query": "karnawati",
+      "gold": "Ahmedabad (cities)",
+      "retriever": "Ahmedabad (cities)",
+      "model": "Amravati (cities)",
+      "same_type_wrong": true,
+      "duplicate_labels": false
+    },
+    {
+      "query": "rihodaho",
+      "gold": "Grihadaha (films)",
+      "retriever": "Grihadaha (films)",
+      "model": "Hodal (cities)",
+      "same_type_wrong": true,
+      "duplicate_labels": false
+    },
+    {
+      "query": "changez",
+      "gold": "Chengiz (films)",
+      "retriever": "Chengiz (films)",
+      "model": "Chase (films)",
+      "same_type_wrong": true,
+      "duplicate_labels": false
+    },
+    {
+      "query": "circuits",
+      "gold": "Circuitt (films)",
+      "retriever": "Circuitt (films)",
+      "model": "RITES (companies)",
+      "same_type_wrong": true,
+      "duplicate_labels": false
+    },
+    {
+      "query": "javra",
+      "gold": "Jaora (cities)",
+      "retriever": "Jaora (cities)",
+      "model": "Jarwa (cities)",
+      "same_type_wrong": true,
+      "duplicate_labels": false
+    },
+    {
+      "query": "raaze",
+      "gold": "Raaz MD (companies)",
+      "retriever": "Raaz MD (companies)",
+      "model": "Faraaz (films)",
+      "same_type_wrong": true,
+      "duplicate_labels": false
+    },
+    {
+      "query": "allahabad",
+      "gold": "Prayagraj (cities)",
+      "retriever": "Prayagraj (cities)",
+      "model": "Prayagraj (Allahabad) (cities)",
+      "same_type_wrong": true,
+      "duplicate_labels": false
+    },
+    {
+      "query": "allahbad",
+      "gold": "Prayagraj (cities)",
+      "retriever": "Prayagraj (cities)",
+      "model": "Allahabad Bank (companies)",
+      "same_type_wrong": true,
+      "duplicate_labels": false
+    },
+    {
+      "query": "illahabad",
+      "gold": "Prayagraj (cities)",
+      "retriever": "Prayagraj (cities)",
+      "model": "Prayagraj district (districts)",
+      "same_type_wrong": true,
+      "duplicate_labels": false
+    },
+    {
+      "query": "haldani",
+      "gold": "Haldwani (cities)",
+      "retriever": "Haldwani (cities)",
+      "model": "Haldia (cities)",
+      "same_type_wrong": true,
+      "duplicate_labels": false
+    },
+    {
+      "query": "ujjayani",
+      "gold": "Ujjain (cities)",
+      "retriever": "Ujjain (cities)",
+      "model": "Ujhani (cities)",
+      "same_type_wrong": true,
+      "duplicate_labels": false
+    },
+    {
+      "query": "ahmednagar",
+      "gold": "Ahilyanagar (cities)",
+      "retriever": "Ahilyanagar (cities)",
+      "model": "Ahmedabad (cities)",
+      "same_type_wrong": true,
+      "duplicate_labels": false
+    },
+    {
+      "query": "rajgarh",
+      "gold": "Rajgarh (cities)",
+      "retriever": "Rajgarh (cities)",
+      "model": "Rajgarh (cities)",
+      "same_type_wrong": true,
+      "duplicate_labels": true
+    },
+    {
+      "query": "sambal",
+      "gold": "Sambhal (cities)",
+      "retriever": "Sambhal (cities)",
+      "model": "Sambalpur (cities)",
+      "same_type_wrong": true,
+      "duplicate_labels": false
+    },
+    {
+      "query": "gauti",
+      "gold": "Gautam Gambhir (cricketers)",
+      "retriever": "Gautam Gambhir (cricketers)",
+      "model": "Guwahati (cities)",
+      "same_type_wrong": true,
+      "duplicate_labels": false
+    },
+    {
+      "query": "medenlal",
+      "gold": "Madan Lal (cricketers)",
+      "retriever": "Madan Lal (cricketers)",
+      "model": "Menolia (companies)",
+      "same_type_wrong": true,
+      "duplicate_labels": false
+    },
+    {
+      "query": "kahanpur",
+      "gold": "Khanpur (cities)",
+      "retriever": "Khanpur (cities)",
+      "model": "Kanpur (cities)",
+      "same_type_wrong": true,
+      "duplicate_labels": false
+    },
+    {
+      "query": "jallundur",
+      "gold": "Jalandhar (cities)",
+      "retriever": "Jalandhar (cities)",
+      "model": "Valluvanad (cities)",
+      "same_type_wrong": true,
+      "duplicate_labels": false
+    },
+    {
+      "query": "jullundur",
+      "gold": "Jalandhar (cities)",
+      "retriever": "Jalandhar (cities)",
+      "model": "Jaunpur (cities)",
+      "same_type_wrong": true,
+      "duplicate_labels": false
+    },
+    {
+      "query": "solon",
+      "gold": "Solan (cities)",
+      "retriever": "Solan (cities)",
+      "model": "Sol (companies)",
+      "same_type_wrong": true,
+      "duplicate_labels": false
+    },
+    {
+      "query": "cannanore",
+      "gold": "Kannur (cities)",
+      "retriever": "Kannur (cities)",
+      "model": "Chandannagar (cities)",
+      "same_type_wrong": true,
+      "duplicate_labels": false
+    },
+    {
+      "query": "bongaigaon",
+      "gold": "Bangaon (cities)",
+      "retriever": "Bangaon (cities)",
+      "model": "Bongaigaon district (districts)",
+      "same_type_wrong": true,
+      "duplicate_labels": false
+    },
+    {
+      "query": "burdwan",
+      "gold": "Bardhaman (cities)",
+      "retriever": "Bardhaman (cities)",
+      "model": "Budaun district (districts)",
+      "same_type_wrong": true,
+      "duplicate_labels": false
+    },
+    {
+      "query": "anandpur",
+      "gold": "Ananthapuram (cities)",
+      "retriever": "Ananthapuram (cities)",
+      "model": "Anandpur Sahib (cities)",
+      "same_type_wrong": true,
+      "duplicate_labels": false
+    },
+    {
+      "query": "bhel",
+      "gold": "Bharat Heavy Electricals Limited (companies)",
+      "retriever": "Bharat Heavy Electricals Limited (companies)",
+      "model": "Bell (films)",
+      "same_type_wrong": true,
+      "duplicate_labels": false
+    },
+    {
+      "query": "daltenganj",
+      "gold": "Medininagar (cities)",
+      "retriever": "Medininagar (cities)",
+      "model": "Dadegaon (cities)",
+      "same_type_wrong": true,
+      "duplicate_labels": false
+    },
+    {
+      "query": "daltonganj",
+      "gold": "Medininagar (cities)",
+      "retriever": "Medininagar (cities)",
+      "model": "Fatehganj (cities)",
+      "same_type_wrong": true,
+      "duplicate_labels": false
+    }
+  ],
+  "both_wrong": 39,
+  "categories": {
+    "retriever wins: the wrong pick is the same entity type as the truth": 29,
+    "retriever wins: the shortlist holds two identical labels": 2,
+    "model wins: the retriever's pick is a different type": 30,
+    "model wins: the retriever's pick is the same type as the truth": 14,
+    "model wins: the shortlist holds two identical labels": 8
+  },
+  "counts": {
+    "rows": 336,
+    "model_only_wins": 44,
+    "retriever_only_wins": 29,
+    "both_wrong": 39,
+    "both_right": 224
+  }
+}
