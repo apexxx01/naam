@@ -1,0 +1,68 @@
+# Pre-flight checklist
+
+Checked 12 Dec 2026, before the form is filled. Every PASS has the check that
+produced it; nothing here is assumed.
+
+## Releases
+
+| Item | Status | Evidence |
+|---|---|---|
+| HF model public | PASS | `https://huggingface.co/theundisputedgoat/naam-rerank` returns 200; weights `model.safetensors` 4,548,221,942 bytes, LFS oid matches the local sha256 |
+| HF model loads and answers | PASS | `examples/rerank_one.py` printed `2`; the Kaggle kernel loaded the same weights through `transformers` and printed `2` |
+| HF dataset public | PASS | 200; 7 files: entities, queries, train_sft, holdout + seal, join_stats, card |
+| Kaggle dataset public | PASS | 200, licence "Other" |
+| Kaggle model public | PASS | 200, variation `default`, version 2, Apache-2.0 |
+| Kaggle model weights are the real ones | PASS | the demo kernel mounts `/kaggle/input/models/apex001/naam-rerank/other/default/2`, loads it and generates text |
+| Demo runs green | PASS | kernel v2 `COMPLETE`; output table printed for three rows |
+| GitHub repo public | PASS | 200 |
+
+## Cards
+
+| Item | Status | Evidence |
+|---|---|---|
+| Model card metadata | PASS | Hub `cardData`: `license apache-2.0`, `base_model Qwen/Qwen3.5-2B`, `language [hi, ta, bn, mr]`, dataset link |
+| Model card code runs | PASS | both snippets run; outputs recorded in the card |
+| Dataset card metadata | PASS | Hub `cardData`: `license other`, mixed-licence name, 4 languages |
+| Row arithmetic stated | PASS | `1,329 × 8 = 10,632`, `336 × 1 = 336` |
+| Licence audit stated | PASS | 6,786,183 of 7,296,303 excluded, 93 % |
+
+## Numbers
+
+| Item | Status | Evidence |
+|---|---|---|
+| Every figure traces to a file | PASS | `results/arm1-base.json`, `arm3-exact.json`, `arm4-score.json`, `arm5-fusion.json`, `tuning.json`, `per-language.json`, `error-analysis.json` |
+| Holdout seal unchanged | PASS | `5030a618…` in every report; verified before each read |
+| Arm 5 scored once, after pre-registration | PASS | `PREREGISTRATION_ARM5.md` committed before `results/arm5-fusion.json` existed |
+| Caveats published with the win | PASS | three of them, in the card, the README and the submission draft |
+| Power statement | PASS | 0.42 at n = 336; 848 rows for 80 % |
+
+## Reproducibility
+
+| Item | Status | Evidence |
+|---|---|---|
+| Tests | PASS | `make test` → **102 tests, OK** |
+| Clean clone | PASS | tested on a fresh clone earlier; no dependency beyond stdlib for the harness |
+| Every command documented | PASS | `REPRODUCE.md` §0–§9, each with expected output |
+| Licence consistent | PASS | model Apache-2.0, data "Other" with the audit, code MIT |
+
+## Submission
+
+| Item | Status | Evidence |
+|---|---|---|
+| Description text ready | PASS | `SUBMISSION.md` |
+| Kaggle link for the form | PASS | model page, verified 200 |
+| HF link for the form | PASS | model page, verified 200 |
+| GitHub link | PASS | repo, verified 200 |
+| Additional URL (demo) | PASS | Kaggle notebook, verified 200 |
+| Pitch scripts | PASS | `PITCH.md`, 60 s and 3 min |
+| **Visualize use** | **FAIL** | never used; needs the user's Adaption login |
+| Social post link | FAIL | none published; optional field |
+
+## Apex must do
+
+1. Open the HackCulture form and paste the field names and character limits back
+   here (only a logged-in user can see them).
+2. Log in to Adaption and run the Visualize step, or let me drive it while you are
+   there. Read-only analysis, no credits expected.
+3. Post once on LinkedIn or X, then send the link.
+4. Fill and submit the form. After submit, nothing can be changed.
