@@ -16,6 +16,7 @@ Adaption credits. Status is DONE, DONE (unrequested), NEEDS APPROVAL, or SKIP.
 | Runnable single-example script, tested against the training template | A card that runs is the cheapest credibility in the release | 0.5 | DONE — `examples/rerank_one.py` |
 | Dataset card row arithmetic (1,329 × 8 = 10,632) and the real split | One of the two card gaps a judge found | 0.3 | DONE |
 | Model card base-model reconciliation and `enable_thinking=False` warning | Two statements that disagreed with each other | 0.3 | DONE |
+| Native-script row (`वाराणसी`) in the demo, beside the Latin row | Shows the limit stated in the submission instead of hiding it | 0.3 | DONE (unrequested) — demo v3 |
 
 ## NEEDS APPROVAL
 
@@ -23,7 +24,7 @@ Adaption credits. Status is DONE, DONE (unrequested), NEEDS APPROVAL, or SKIP.
 |---|---|---|---|---|---|
 | Visualize session, cited in the docs | It is named in the rules and in the theme; the entry has nothing | 1.5 | 0 (read-only, ASSUMED) | Needs your Adaption login | Log in and let me drive, or paste 5 findings |
 | Second LoRA run with the 2B model at a lower target win rate | The first run missed its own 0.70 bar at 0.6537 | 4 | ~600–1,000 | New run, same 336 rows, same power limit; may still be a wash | Budget approval |
-| Native-script arm in the demo | Widens the audience beyond Latin-script typing | 0.5 | 0 | arm 3 scores 0.348, so the demo would show a weakness honestly | none — decide by Sunday |
+
 
 ## SKIP, with the reason
 

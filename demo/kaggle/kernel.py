@@ -142,6 +142,19 @@ CASES = [
         "gold": 2,
     },
     {
+        "why": "native script in, the same five options",
+        "query": "वाराणसी",
+        "options": [
+            "Sarnath [Q324394] (cities)",
+            "Varanasi [Q79980] (cities)",
+            "Varanasi district [Q1321140] (districts)",
+            "Ramnagar [Q1749044] (cities)",
+            "Banaras [Q108402937] (films)",
+        ],
+        "qids": ["Q324394", "Q79980", "Q1321140", "Q1749044", "Q108402937"],
+        "gold": 1,
+    },
+    {
         "why": "honest failure: the right entity is not in the list at all",
         "query": "sarnath",
         "options": [
@@ -187,7 +200,16 @@ print()
 print("Raw replies:", [row["reply"] for row in rows])
 print()
 print(
-    "The third row is the honest one: no option is correct, the model still picks\n"
-    "one, and it has no way to say 'not sure'. Abstention belongs to the retriever's\n"
-    "threshold (coverage 0.866, precision 0.814 on the sealed holdout), not here."
+    "Row four is native script (Devanagari). The model picks the right entity. The\n"
+    "retriever does not: its index is Latin surface forms only, and the\n"
+    "transliterate-then-match arm needs an exact match, which scores 0.348 on the\n"
+    "sealed holdout. Native script is a listed limit of this entry, not a claimed\n"
+    "strength."
+)
+print()
+print(
+    "The last row is the honest failure: no option is correct, the model still\n"
+    "picks one, and it has no way to say 'not sure'. Abstention belongs to the\n"
+    "retriever's threshold (coverage 0.866, precision 0.814 on the sealed\n"
+    "holdout), not here."
 )
