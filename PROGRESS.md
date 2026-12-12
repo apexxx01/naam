@@ -2,13 +2,14 @@
 
 One screen, checked on a phone. Updated as work lands.
 
-Last update: 11 Dec 2026, evening IST.
+Last update: 12 Dec 2026, evening IST.
 
 ## Where it stands
 
 | | |
 |---|---|
 | Judge average | round 1 **61.7** → round 2 **73.0** (79 / 69 / 71), self-run personas |
+| Demo | `apex001/naam-rerank-demo` v3 **COMPLETE**, four rows, native script included |
 | Headline result | arm 5 **0.8065** vs baseline **0.7530**, CI **0.0030…0.1071**, p = 0.0444 — **gate cleared**; arm 4 alone is a wash |
 | Honest caveats with it | +3 rows over arm 4; five arms, no Bonferroni; fused weight was a tie-break |
 | Releases | HF model, HF dataset, Kaggle dataset, Kaggle model v2, Kaggle demo — all public |
@@ -38,6 +39,13 @@ Last update: 11 Dec 2026, evening IST.
   cleared**; +3 rows over arm 4; not Bonferroni-corrected; λ could not be fitted
   (0.9985 on its own train rows) and that ceiling was recorded before scoring.
 - Per-language results, REPRODUCE §8–9, `results/per-language.json`.
+
+## Done, third batch
+
+- `cad5812` — demo v3 adds a native-script row (`वाराणसी`, same five options).
+  Ran COMPLETE on Kaggle and read back from the log: model picks Varanasi, the
+  Latin-only retriever index picks `Banaras (films)`. The limit is now shown, not
+  just stated.
 
 ## Next
 

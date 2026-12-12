@@ -13,7 +13,7 @@ produced it; nothing here is assumed.
 | Kaggle dataset public | PASS | 200, licence "Other" |
 | Kaggle model public | PASS | 200, variation `default`, version 2, Apache-2.0 |
 | Kaggle model weights are the real ones | PASS | the demo kernel mounts `/kaggle/input/models/apex001/naam-rerank/other/default/2`, loads it and generates text |
-| Demo runs green | PASS | kernel v2 `COMPLETE`; output table printed for three rows |
+| Demo runs green | PASS | kernel v3 `COMPLETE`; table printed for four rows, the native-script row included |
 | GitHub repo public | PASS | 200 |
 
 ## Cards
