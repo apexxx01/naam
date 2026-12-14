@@ -45,6 +45,7 @@ RESULT_FILES = [
     "results/adaption-platform.json",
     "results/visualize-crosscheck.json",
     "VISUALIZE_FINDINGS.md",
+    "FORM_FILL.md",
 ]
 
 SCREENSHOTS = [

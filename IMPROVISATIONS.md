@@ -18,6 +18,7 @@ Adaption credits. Status is DONE, DONE (unrequested), NEEDS APPROVAL, or SKIP.
 | Model card base-model reconciliation and `enable_thinking=False` warning | Two statements that disagreed with each other | 0.3 | DONE |
 | Native-script row (`वाराणसी`) in the demo, beside the Latin row | Shows the limit stated in the submission instead of hiding it | 0.3 | DONE (unrequested) — demo v3 |
 | Visualize session, every answer saved to `VISUALIZE_FINDINGS.md` | The one criterion the entry could not reach from a script | 1.5 | DONE — Apex ran the session 14 Dec |
+| `FORM_FILL.md`: paste-ready value for every field on the real form | The form was seen at last; the text is cut to the fields it has, not to imagined ones | 0.4 | DONE (unrequested) — built from the 14 Dec screenshot |
 | Record that the Visualize view loads 5,000 of 10,632 rows | A judge who opens Visualize will see 5,000; better that the entry says so first | 0.2 | DONE (unrequested) |
 
 ## NEEDS APPROVAL

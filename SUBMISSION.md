@@ -1,6 +1,8 @@
 # Submission — Adaptive Intelligence Challenge
 
-Draft v4, 14 Dec 2026. Copy the sections below into the HackCulture form.
+Draft v4, 14 Dec 2026. For the form itself, use `FORM_FILL.md`: it gives one
+paste-ready value per field, in the order the saved form shows. This file is the
+long version, for the record. Copy the sections below into the HackCulture form.
 All six release links were checked on 12 Dec 2026 and return 200. The form asks
 for a brief description, the Kaggle link, the Hugging Face link, and optionally
 the GitHub repository and a social post link.
