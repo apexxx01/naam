@@ -79,5 +79,8 @@ Read these out loud; the times are for a calm read. Numbers match
 - **"Why does the model never abstain?"** Because abstention is a decision about
   evidence, and the retriever has the evidence: threshold 0.69, chosen on train
   entities, 0.866 coverage at 0.814 precision.
-- **"What did Visualize contribute?"** Nothing yet. Stated plainly, it is the one
-  platform product this entry did not use.
+- **"What did Visualize contribute?"** A check on the training data before anything
+  was claimed: one template in every row, six options in every row, single-digit
+  answers in every row, and the type mix in a chart. It also showed the limit of
+  its own view — 5,000 of 10,632 rows, and no language column — so every answer
+  was re-checked on the whole file.

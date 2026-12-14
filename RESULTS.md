@@ -81,3 +81,24 @@ The same fetch returns an empty `dataset_evaluation` block: Adaptive Data's own
 quality evaluation was never run on this dataset, and the entry does not claim
 one. What it did do is the 10,632-row passthrough ingest that the training run
 consumed.
+
+## Visualize, five questions
+
+Asked in Adaption's Visualize on the same dataset, 14 Dec 2026. Answers quoted in
+`VISUALIZE_FINDINGS.md`; screenshots in `docs/visualize/`. The view loads 5,000 of
+the 10,632 rows, so every answer is given twice: once as the product returned it,
+once on the whole file.
+
+| Question | Visualize (5,000 rows) | Whole file (10,632 rows) | Command |
+|---|---|---|---|
+| Language split | cannot verify: no language column | language tag lives in `queries.jsonl`, not in the uploaded rows | `python3 scripts/visualize_crosscheck.py` |
+| Instruction style | one template, 10 lines, 318–528 characters | one template, 10 lines, 318–528 characters | same |
+| Options per row | six in all 5,000 | six in all 10,632; 63,792 option lines | same |
+| Entity types | films 35.57 %, cities 31.96 %, universities 1.72 % rarest | films 35.8 %, cities 31.6 %, companies 9.1 %, cricketers 9.0 %, politicians 8.1 %, districts 4.6 %, universities 1.7 % | same |
+| Completion not a single digit | no rows match | completions 1–6 only, 1,725–1,865 rows each | same |
+
+File: `results/visualize-crosscheck.json`.
+
+```bash
+python3 scripts/visualize_crosscheck.py
+```

@@ -43,6 +43,17 @@ RESULT_FILES = [
     "results/error-analysis.json",
     "results/fusion-lambda.json",
     "results/adaption-platform.json",
+    "results/visualize-crosscheck.json",
+    "VISUALIZE_FINDINGS.md",
+]
+
+SCREENSHOTS = [
+    "docs/visualize/00-session-start.webp",
+    "docs/visualize/01-language-split.webp",
+    "docs/visualize/02-one-template.webp",
+    "docs/visualize/03-six-options.webp",
+    "docs/visualize/04-entity-types.webp",
+    "docs/visualize/05-single-digit.webp",
 ]
 
 
@@ -74,8 +85,9 @@ def check_links(timeout: int = 20) -> tuple[bool, list[str]]:
 
 
 def check_results() -> tuple[bool, list[str]]:
-    missing = [name for name in RESULT_FILES if not (ROOT / name).exists()]
-    return (not missing), [f"missing: {name}" for name in missing] or [f"{len(RESULT_FILES)} result files present"]
+    wanted = RESULT_FILES + SCREENSHOTS
+    missing = [name for name in wanted if not (ROOT / name).exists()]
+    return (not missing), [f"missing: {name}" for name in missing] or [f"{len(wanted)} result files and screenshots present"]
 
 
 def main() -> int:

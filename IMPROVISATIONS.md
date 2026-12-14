@@ -17,12 +17,13 @@ Adaption credits. Status is DONE, DONE (unrequested), NEEDS APPROVAL, or SKIP.
 | Dataset card row arithmetic (1,329 × 8 = 10,632) and the real split | One of the two card gaps a judge found | 0.3 | DONE |
 | Model card base-model reconciliation and `enable_thinking=False` warning | Two statements that disagreed with each other | 0.3 | DONE |
 | Native-script row (`वाराणसी`) in the demo, beside the Latin row | Shows the limit stated in the submission instead of hiding it | 0.3 | DONE (unrequested) — demo v3 |
+| Visualize session, every answer saved to `VISUALIZE_FINDINGS.md` | The one criterion the entry could not reach from a script | 1.5 | DONE — Apex ran the session 14 Dec |
+| Record that the Visualize view loads 5,000 of 10,632 rows | A judge who opens Visualize will see 5,000; better that the entry says so first | 0.2 | DONE (unrequested) |
 
 ## NEEDS APPROVAL
 
 | Idea | Why it helps | Hours | Credits | Risk | Ask |
 |---|---|---|---|---|---|
-| Visualize session, cited in the docs | It is named in the rules and in the theme; the entry has nothing | 1.5 | 0 (read-only, ASSUMED) | Needs your Adaption login | Log in and let me drive, or paste 5 findings |
 | Second LoRA run with the 2B model at a lower target win rate | The first run missed its own 0.70 bar at 0.6537 | 4 | ~600–1,000 | New run, same 336 rows, same power limit; may still be a wash | Budget approval |
 
 

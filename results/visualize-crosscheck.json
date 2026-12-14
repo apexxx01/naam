@@ -1,0 +1,32 @@
+{
+  "check_6_options_x_rows": true,
+  "completion_values": {
+    "1": 1744,
+    "2": 1747,
+    "3": 1803,
+    "4": 1725,
+    "5": 1748,
+    "6": 1865
+  },
+  "distinct_templates": 1,
+  "entity_types": {
+    "cities": 20182,
+    "companies": 5782,
+    "cricketers": 5763,
+    "districts": 2957,
+    "films": 22846,
+    "politicians": 5183,
+    "universities": 1079
+  },
+  "lines_per_prompt": {
+    "10": 10632
+  },
+  "options_per_row": {
+    "6": 10632
+  },
+  "prompt_length_max": 528,
+  "prompt_length_min": 318,
+  "rows": 10632,
+  "source": "data/processed/train_sft.jsonl",
+  "total_options": 63792
+}

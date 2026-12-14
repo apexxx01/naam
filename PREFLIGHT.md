@@ -58,14 +58,14 @@ produced it; nothing here is assumed.
 | GitHub link | PASS | repo, verified 200 |
 | Additional URL (demo) | PASS | Kaggle notebook, verified 200 |
 | Pitch scripts | PASS | `PITCH.md`, 60 s and 3 min |
-| **Visualize use** | **FAIL** | never used; needs the user's Adaption login |
+| Visualize use | PASS | five questions answered on the training dataset; answers in `VISUALIZE_FINDINGS.md`, screenshots in `docs/visualize/` |
+| Visualize answers re-checked on the whole file | PASS | `python3 scripts/visualize_crosscheck.py` → 10,632 rows, 318–528 characters, 10 lines, six options, one template, 63,792 option lines = 10,632 × 6 |
+| Visualize limits stated | PASS | view loads 5,000 of 10,632 rows; no language column; both stated in `SUBMISSION.md` |
 | Social post link | FAIL | none published; optional field |
 
 ## Apex must do
 
 1. Open the HackCulture form and paste the field names and character limits back
    here (only a logged-in user can see them).
-2. Log in to Adaption and run the Visualize step, or let me drive it while you are
-   there. Read-only analysis, no credits expected.
-3. Post once on LinkedIn or X, then send the link.
-4. Fill and submit the form. After submit, nothing can be changed.
+2. Post once on LinkedIn or X, then send the link.
+3. Fill and submit the form. After submit, nothing can be changed.

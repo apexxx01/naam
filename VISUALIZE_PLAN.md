@@ -1,5 +1,10 @@
 # Visualize: the ten-minute session, prepared
 
+**DONE — 14 Dec 2026.** Apex ran the session. The answers are in
+`VISUALIZE_FINDINGS.md`, the screenshots in `docs/visualize/`, and the cross-check
+in `scripts/visualize_crosscheck.py`. This file is kept as the record of what was
+planned, so the difference between plan and result can be read.
+
 Visualize is the one criterion this entry cannot meet from a script. Adaption's
 published API reference (https://docs.adaptionlabs.ai/api) has no Visualize
 endpoint, and the product is a UI: plain-language questions about a dataset,

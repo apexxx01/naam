@@ -2,13 +2,13 @@
 
 One screen, checked on a phone. Updated as work lands.
 
-Last update: 12 Dec 2026, evening IST.
+Last update: 14 Dec 2026, afternoon IST.
 
 ## Where it stands
 
 | | |
 |---|---|
-| Judge average | round 1 **61.7** → round 2 **73.0** → round 3 **76.7** (82 / 73 / 75), self-run personas, not independent |
+| Judge average | round 1 **61.7** → 2 **73.0** → 3 **76.7** → 4 **79.0** → round 5 **80.7** (84 / 78 / 80), self-run personas, not independent |
 | Demo | `apex001/naam-rerank-demo` v3 **COMPLETE**, four rows, native script included |
 | Headline result | arm 5 **0.8065** vs baseline **0.7530**, CI **0.0030…0.1071**, p = 0.0444 — **gate cleared**; arm 4 alone is a wash |
 | Honest caveats with it | +3 rows over arm 4; five arms, no Bonferroni; fused weight was a tie-break |
@@ -73,18 +73,27 @@ Last update: 12 Dec 2026, evening IST.
 - `VISUALIZE_PLAN.md` — the five questions to ask, what to paste back, where each
   answer lands. The session is now ten minutes, not an hour.
 
+## Done, sixth batch — Visualize, used
+
+- Apex ran the session: five questions on `naam-rerank-train-raw2`.
+  `VISUALIZE_FINDINGS.md` quotes every answer word for word, screenshots in
+  `docs/visualize/`.
+- The product confirmed one template in every row, six options in every row,
+  single-digit completions only, and the type mix as a chart (films 35.6 %,
+  cities 32.0 %).
+- It also showed the limits of its own view: it loads 5,000 of the 10,632 rows,
+  and it has no language column to split on. Both are in the submission.
+- `scripts/visualize_crosscheck.py` re-checks every answer on all 10,632 rows.
+  All hold; 63,792 option lines = 10,632 × 6.
+
 ## Next
 
-1. Visualize — blocked on Apex's Adaption login. Nothing else can substitute.
-2. Social post (optional field, free reach).
-3. Judge round 3 after the above, or Sunday evening.
-4. Submit the form.
+1. Social post (optional field, free reach).
+2. Submit the form. Judge round 5 (80.7) says stop: the rest is the form.
 
 ## Apex must do
 
 1. Log in to HackCulture, open the submission form, and paste the field names and
    character limits here (no one else can see the form).
-2. Decide on the Visualize session: it needs your Adaption login. Cost: no
-   credits for read-only analysis, ASSUMED.
-3. Optional, free reach: one LinkedIn or X post about the build.
-4. Submit the form between 10 and 17 Dec. Nothing can be edited after submit.
+2. Optional, free reach: one LinkedIn or X post about the build.
+3. Submit the form before 17 Dec 23:59 IST. Nothing can be edited after submit.

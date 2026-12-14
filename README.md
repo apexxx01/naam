@@ -62,6 +62,7 @@ Power, unchanged: at arm 4's effect size **≈848 sealed rows** would be needed 
 | Abstention | threshold **0.69** (chosen on train entities): coverage 0.866, answered precision **0.814** on the sealed holdout |
 | Training export | 10,632 reranking rows, 336 sealed holdout rows |
 | Training run | `3a3bb1f4…` **succeeded** on dataset `abfac43a…` (10,632 rows, raw ingest): best win rate 0.6537 against a 0.70 target, 4 epochs, LoRA r=32 α=64 |
+| Visualize check | five questions on the training dataset: one template, six options and single-digit answers in every row; films 35.6 % and cities 32.0 % of all candidates. Answers in `VISUALIZE_FINDINGS.md`, screenshots in `docs/visualize/` |
 | Base model (arm 1) | top-1 **0.5982** on the sealed holdout, 0 unparsable; paired delta vs arm 2 **−0.1548** (CI −0.2173…−0.0923) |
 | Transliterate-then-match (arm 3) | top-1 **0.3482** — an exact match decides only 118 of 336 rows (16 ambiguous, 202 no match) |
 | Tuned model (arm 4) | top-1 **0.7976** on the same 336 sealed rows, 0 unparsable; paired delta vs arm 2 **+0.0446** (CI −0.0060…0.0982), McNemar exact **p = 0.1006** — **does not clear the gate** |

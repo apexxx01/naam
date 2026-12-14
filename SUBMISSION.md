@@ -1,6 +1,6 @@
 # Submission — Adaptive Intelligence Challenge
 
-Draft v3, 12 Dec 2026. Copy the sections below into the HackCulture form.
+Draft v4, 14 Dec 2026. Copy the sections below into the HackCulture form.
 All six release links were checked on 12 Dec 2026 and return 200. The form asks
 for a brief description, the Kaggle link, the Hugging Face link, and optionally
 the GitHub repository and a social post link.
@@ -83,7 +83,13 @@ These are the platform's own records, fetched read-only (`python3 scripts/platfo
 - **AutoScientist:** run `3a3bb1f4…` on `Qwen/Qwen3.5-2B` — the smallest instruct model in the 17-model catalogue, chosen because the task is a 6-way choice, not generation. Status **`succeeded`, 3 of 3 iterations**, run 07:32–08:36 UTC on 4 Dec. The platform chose LoRA r=32, α=64, dropout 0.05, lr 1e-4 with a cosine schedule, warmup 0.1, 4 epochs. Best win rate **0.6537 against a 0.70 target**: the loop stopped short of its own bar, and the final score shows it.
 - **Fusing:** Adaption returns a PEFT adapter. It is fused arithmetically into the fp16 base (`W' = W + (α/r)·B@A`) so the release loads with no adapter plumbing.
 - **Expand:** evaluated and not used. Adding reformulated rows would change the candidate lists and make the eval incomparable.
-- **Visualize:** not used. It is a UI product (launched 15 Oct 2026) that turns plain-language questions about a dataset into charts linked to the rows behind them, and Adaption's published API reference lists no endpoint for it — so it cannot be driven from a script, and this entry does not claim it. Adaptive Data and AutoScientist carried the platform side, and their records are above.
+- **Visualize:** used, on the same dataset, as a check on the training data before anything was claimed about it. Five plain-language questions, five answers, quoted word for word in `VISUALIZE_FINDINGS.md` with the screenshots in `docs/visualize/`. What it found:
+  - **One template, no exceptions.** All rows use the same task sentence, a `Query:` line, a `Candidates:` heading, exactly six numbered options and the same closing instruction. Masks leave one unique template; prompt length runs 318–528 characters. No row has a different instruction style.
+  - **Six options, always.** The answer was "completely uniform: all 5,000 rows (100 %) contain exactly 6 candidate options, numbered 1 through 6", with no missing, extra or misnumbered options — so no row can teach the model a wrong answer slot.
+  - **The answer is always one digit.** Asked for rows whose completion is not a single digit, it returned none: every value is 1 to 6, with no missing or malformed value.
+  - **What the shortlists are made of**, as a chart (`Entity types in candidate lists`): films 35.6 %, cities 32.0 %, then cricketers, companies, politicians, districts, universities. Films and cities are two-thirds of every shortlist, which is why a reranker tuned on this data should not be trusted on, say, universities.
+  - **One limit, and the reason it exists.** Visualize cannot show the language split, because the file it reads has only `original_prompt` and `original_completion`; the language tag lives in our generator, not in the uploaded rows. Its view also loads 5,000 of the 10,632 rows, and the product reports that as the whole view. Every answer above was therefore re-checked against all 10,632 rows with `scripts/visualize_crosscheck.py`, and every one held: 318–528 characters, 10 lines, six options, one template, 63,792 option lines = 10,632 × 6, single-digit completions, and the same type mix.
+  - Not claimed: that Adaptive Data's quality evaluation ran. It did not, and Visualize is not a substitute for it.
 
 ## Links
 

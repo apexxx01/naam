@@ -4,8 +4,9 @@ What the Adaptive Intelligence Challenge actually asks for, checked against this
 repo. Every line is PASS, FAIL or UNKNOWN. Sources are named; nothing here is
 guessed.
 
-Last updated: 12 Dec 2026. Two items are still open: **Visualize** (needs the
-user's Adaption login) and the **social post** (optional form field).
+Last updated: 14 Dec 2026. One item is still open: the **social post** (optional
+form field). Visualize was used on 14 Dec; the answers are in `VISUALIZE_FINDINGS.md`
+and the screenshots in `docs/visualize/`.
 
 ## Source
 
@@ -83,8 +84,8 @@ answer is on the card, next to the number, not in a footnote.
 |---|---|
 | Adaptive Data | PASS — 10,632 rows uploaded, raw (passthrough) ingest, run id recorded |
 | AutoScientist | PASS — run `3a3bb1f4…` succeeded, settings and outcome recorded |
-| **Visualize** | **FAIL** — never used. The challenge names it in both the theme and the criteria |
-| Settings and what each product contributed | PASS — `SUBMISSION.md` has a section per product, and states plainly that Visualize was not used |
+| **Visualize** | PASS — five questions on the training dataset, answers quoted in `VISUALIZE_FINDINGS.md`, screenshots in `docs/visualize/`, and each answer re-checked on all 10,632 rows |
+| Settings and what each product contributed | PASS — `SUBMISSION.md` has a section per product, with the settings each one chose or was given |
 
 ### 5. Open release quality
 
@@ -136,6 +137,5 @@ UNKNOWN. Only a logged-in user can open the form.
 
 ## Open items
 
-1. **Visualize** — needs the user's Adaption login. Nothing else can substitute.
-2. **Social post** — optional field, user action.
+1. **Social post** — optional field, user action.
 3. **Form field names and limits** — only visible to a logged-in user.
