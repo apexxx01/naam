@@ -11,6 +11,10 @@ the GitHub repository and a social post link.
 
 `naam` — Romanized Indic entity resolution, with a measured honest baseline.
 
+## Abstract, if the form has one short box (118 words)
+
+Indic names drift in Latin script: "Sachin", "Sachan" and "Sacheen" are one cricketer. `naam` takes a romanized name, picks the Wikidata entity from a six-option shortlist, or abstains. I built the ground truth first: 16,246 entities joined to licence-audited Aksharantar pairs, after excluding 93 % of the source rows on licence grounds. Then I set the baseline before training: a deterministic retriever scores 0.753 on the sealed rows. A 2B model trained with Adaption's AutoScientist ties it at 0.798 — a wash. Adding the retriever's own score to each option gives 0.806, interval 0.0030…0.1071, p = 0.044, which clears a gate written before the score. The fragile parts are published with it.
+
 ## Tagline (one line, under 120 characters)
 
 People type Indian names the way they sound. `naam` maps that spelling to the real entity, or says "not sure".
@@ -71,13 +75,15 @@ The specific user is a search box or contact-matching system for Indic users, wh
 
 The finding that matters beyond this entry is the negative one: a careful deterministic retriever is strong, and a 2B model trained on 10k rows lands within noise of it. Anyone planning to spend credits on a reranker for this task should know that first.
 
-## Platform use (Adaptive Data, AutoScientist, Expand)
+## Platform use (Adaptive Data, AutoScientist, Visualize, Expand)
 
-- **Adaptive Data:** 10,632 reranking rows uploaded with raw (passthrough) ingest. The reshape step was deliberately refused because it rewrites the candidate lists.
-- **AutoScientist:** run `3a3bb1f4…` on `Qwen/Qwen3.5-2B` — the smallest instruct model in the 17-model catalogue, chosen because the task is a 6-way choice, not generation. Best win rate reached 0.6537 against a 0.70 target; the loop stopped short of its own bar, and that shows in the final score.
+These are the platform's own records, fetched read-only (`python3 scripts/platform_evidence.py`, saved as `results/adaption-platform.json`), not notes written by hand.
+
+- **Adaptive Data:** dataset `abfac43a…` (`naam-rerank-train-raw2`), **10,632 of 10,632 rows processed, status `succeeded`**, passthrough ingest. The reshape step was deliberately refused because it rewrites the candidate lists. Adaptive Data's own quality evaluation was never run on this dataset, and this entry claims no such number.
+- **AutoScientist:** run `3a3bb1f4…` on `Qwen/Qwen3.5-2B` — the smallest instruct model in the 17-model catalogue, chosen because the task is a 6-way choice, not generation. Status **`succeeded`, 3 of 3 iterations**, run 07:32–08:36 UTC on 4 Dec. The platform chose LoRA r=32, α=64, dropout 0.05, lr 1e-4 with a cosine schedule, warmup 0.1, 4 epochs. Best win rate **0.6537 against a 0.70 target**: the loop stopped short of its own bar, and the final score shows it.
 - **Fusing:** Adaption returns a PEFT adapter. It is fused arithmetically into the fp16 base (`W' = W + (α/r)·B@A`) so the release loads with no adapter plumbing.
 - **Expand:** evaluated and not used. Adding reformulated rows would change the candidate lists and make the eval incomparable.
-- **Visualize:** not used. Adaptive Data and AutoScientist carried this entry, and criterion 4 is met by them; Visualize is the one product of the three that this work did not open, and the entry does not claim otherwise.
+- **Visualize:** not used. It is a UI product (launched 15 Oct 2026) that turns plain-language questions about a dataset into charts linked to the rows behind them, and Adaption's published API reference lists no endpoint for it — so it cannot be driven from a script, and this entry does not claim it. Adaptive Data and AutoScientist carried the platform side, and their records are above.
 
 ## Links
 
@@ -90,7 +96,7 @@ The finding that matters beyond this entry is the negative one: a careful determ
 
 ## Reproducibility
 
-`REPRODUCE.md` gives every command, the expected output and the runtime. A fresh clone passes 102 tests and reproduces the baseline with no dependencies beyond the standard library; only the model scoring step needs `mlx_lm`. The holdout seal is verified automatically, so a re-run cannot quietly score a different file, and the arm-5 scorer refuses to run until the λ choice is on disk.
+`make verify` checks the seal, the result files and all six public links in one command, so a judge does not have to trust a claim to test it. `RESULTS.md` gives every number with the file it comes from and the command that makes it. `REPRODUCE.md` gives every command, the expected output and the runtime. A fresh clone passes 102 tests and reproduces the baseline with no dependencies beyond the standard library; only the model scoring step needs `mlx_lm`. The holdout seal is verified automatically, so a re-run cannot quietly score a different file, and the arm-5 scorer refuses to run until the λ choice is on disk.
 
 ## Limits, stated plainly
 

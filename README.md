@@ -29,7 +29,8 @@ python examples/rerank_one.py --model theundisputedgoat/naam-rerank \
 | **What we learned** | a careful deterministic retriever is hard to beat; a 2B reranker ties it, and only a tiny retriever prior on top of the reranker pushes the paired CI off zero |
 | **Try it** | [Kaggle demo](https://www.kaggle.com/code/apex001/naam-rerank-demo) — Run All, GPU, prints the retriever beside the model, failure included |
 | **Releases** | [HF model](https://huggingface.co/theundisputedgoat/naam-rerank) · [HF dataset](https://huggingface.co/datasets/theundisputedgoat/naam-indic-entity-resolution) · [Kaggle model](https://www.kaggle.com/models/apex001/naam-rerank) · [Kaggle dataset](https://www.kaggle.com/datasets/apex001/naam-indic-entity-resolution) |
-| **Docs** | [model card](MODEL_CARD.md) · [data card](DATA_CARD.md) · [reproduce](REPRODUCE.md) · [error analysis](results/error-analysis.json) |
+| **Docs** | [all results](RESULTS.md) · [model card](MODEL_CARD.md) · [data card](DATA_CARD.md) · [reproduce](REPRODUCE.md) · [error analysis](results/error-analysis.json) |
+| **Check it yourself** | `make verify` — seal, result files, and all six public links in one command |
 
 The result is a wash and the entry says so everywhere. The parts that are not a
 wash: the licence audit that removed 93 % of the source rows before any join, the
@@ -113,6 +114,7 @@ so the trap cannot be re-entered silently.
 ```bash
 make test     # unit tests + fixture smoke eval
 make eval     # baseline metrics on the fixtures
+make verify   # seal intact, result files present, all six links 200
 ```
 
 On the built dataset:

@@ -58,6 +58,21 @@ Last update: 12 Dec 2026, evening IST.
 - Model card re-uploaded to the Hub (rev `84769e5`), md5 identical to local, card
   metadata unchanged.
 
+## Done, fifth batch — platform evidence and a traceable index
+
+- `scripts/platform_evidence.py` → `results/adaption-platform.json`. Four read-only
+  GETs, no credits, no key printed: dataset `abfac43a…` 10,632/10,632 rows
+  `succeeded`; run `3a3bb1f4…` `succeeded`, 3/3 iterations, 07:32–08:36 UTC on
+  4 Dec, best win rate 0.6537 against 0.70, and the hyperparameters the platform
+  chose. CLARIFIED: the API has no Visualize endpoint (checked against the
+  published reference), so Visualize cannot be driven from a script; it is a UI
+  product.
+- `RESULTS.md` — every number with its file and its command.
+- `scripts/verify_release.py` + `make verify` — seal, 9 result files, six links.
+  Runs green: `RELEASE OK`.
+- `VISUALIZE_PLAN.md` — the five questions to ask, what to paste back, where each
+  answer lands. The session is now ten minutes, not an hour.
+
 ## Next
 
 1. Visualize — blocked on Apex's Adaption login. Nothing else can substitute.

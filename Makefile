@@ -6,10 +6,14 @@ export PYTHONPATH := src
 MLX_PYTHON ?= /Library/Frameworks/Python.framework/Versions/3.14/bin/python3
 MODEL ?= mlx-community/Qwen3.5-2B-4bit
 
-.PHONY: test eval lint clean data-wikidata data-audit tune score-base score-arm4
+.PHONY: test eval lint clean data-wikidata data-audit tune score-base score-arm4 verify
 
 test:
 	$(PYTHON) -m unittest discover -s tests -v
+
+# One command for a judge: seal intact, result files present, all six links live.
+verify:
+	$(PYTHON) scripts/verify_release.py
 
 eval:
 	$(PYTHON) -m naam.evaluate --entities data/fixtures/entities.jsonl --queries data/fixtures/queries.jsonl --threshold 0.60

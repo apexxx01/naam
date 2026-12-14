@@ -15,6 +15,8 @@ produced it; nothing here is assumed.
 | Kaggle model weights are the real ones | PASS | the demo kernel mounts `/kaggle/input/models/apex001/naam-rerank/other/default/2`, loads it and generates text |
 | Demo runs green | PASS | kernel v3 `COMPLETE`; table printed for four rows, the native-script row included |
 | GitHub repo public | PASS | 200 |
+| Platform records captured from Adaption | PASS | `results/adaption-platform.json`: dataset `abfac43a…` 10,632/10,632 rows `succeeded`, run `3a3bb1f4…` `succeeded` 3/3, best win rate 0.6537 |
+| One-command release check | PASS | `make verify` → seal PASS, 9 result files, six links 200, `RELEASE OK` |
 
 ## Cards
 
@@ -50,6 +52,7 @@ produced it; nothing here is assumed.
 | Item | Status | Evidence |
 |---|---|---|
 | Description text ready | PASS | `SUBMISSION.md` |
+| Numbers index for the judges | PASS | `RESULTS.md` — every figure with its file and command |
 | Kaggle link for the form | PASS | model page, verified 200 |
 | HF link for the form | PASS | model page, verified 200 |
 | GitHub link | PASS | repo, verified 200 |
