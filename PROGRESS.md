@@ -8,7 +8,7 @@ Last update: 12 Dec 2026, evening IST.
 
 | | |
 |---|---|
-| Judge average | round 1 **61.7** → round 2 **73.0** (79 / 69 / 71), self-run personas |
+| Judge average | round 1 **61.7** → round 2 **73.0** → round 3 **76.7** (82 / 73 / 75), self-run personas, not independent |
 | Demo | `apex001/naam-rerank-demo` v3 **COMPLETE**, four rows, native script included |
 | Headline result | arm 5 **0.8065** vs baseline **0.7530**, CI **0.0030…0.1071**, p = 0.0444 — **gate cleared**; arm 4 alone is a wash |
 | Honest caveats with it | +3 rows over arm 4; five arms, no Bonferroni; fused weight was a tie-break |
@@ -46,6 +46,17 @@ Last update: 12 Dec 2026, evening IST.
   Ran COMPLETE on Kaggle and read back from the log: model picks Varanasi, the
   Latin-only retriever index picks `Banaras (films)`. The limit is now shown, not
   just stated.
+
+## Done, fourth batch — the round-3 sweep
+
+- `JUDGE_ROUND_3.md` — 76.7 / 100, gain +3.7, below the 3-point stop rule's
+  interest. No round 4; the rest needs Apex.
+- Defects fixed from it: arm 5 printed twice in the model card table; "four arms"
+  in the submission approach; a five-arm claim followed by a four-arm list in the
+  README; "the four arms" in the evaluation protocol; `CHALLENGE_BRIEF.md` still
+  showing four FAILs that had since been fixed; no stated position on Visualize.
+- Model card re-uploaded to the Hub (rev `84769e5`), md5 identical to local, card
+  metadata unchanged.
 
 ## Next
 

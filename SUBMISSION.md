@@ -1,9 +1,9 @@
 # Submission — Adaptive Intelligence Challenge
 
-Draft v2, 11 Dec 2026. Copy the sections below into the HackCulture form.
-All four release links are live and verified. The form asks for a brief
-description, the Kaggle link, the Hugging Face link, and optionally the GitHub
-repository and a social post link.
+Draft v3, 12 Dec 2026. Copy the sections below into the HackCulture form.
+All six release links were checked on 12 Dec 2026 and return 200. The form asks
+for a brief description, the Kaggle link, the Hugging Face link, and optionally
+the GitHub repository and a social post link.
 
 ---
 
@@ -27,7 +27,7 @@ The task: given a romanized name as a person types it, return the Wikidata entit
 2. **Split by entity, not by string.** 667 train entities, 167 holdout entities. An entity in the holdout never appears in training in any spelling. The holdout SHA-256 was sealed before the first training run and is checked before every read.
 3. **Set the baseline before training anything.** A deterministic retriever (normalised alias index + phonetic skeleton + fuzzy match) scores 0.733 retrieval@1 over all entities and **0.753** on the sealed reranking rows. This is the number the model has to beat.
 4. **Train the smallest model that can do the job.** LoRA reranking, not QID generation: the model sees six candidates and replies with the option number. It cannot invent an entity. Base `Qwen/Qwen3.5-2B`, r=32, α=64, 4 epochs, 10,632 rows.
-5. **Report what was measured.** Four arms on the same 336 rows, paired tests, and a pre-registered gate.
+5. **Report what was measured.** Five arms on the same 336 rows, paired tests, and a pre-registered gate.
 
 ## Results
 
@@ -77,6 +77,7 @@ The finding that matters beyond this entry is the negative one: a careful determ
 - **AutoScientist:** run `3a3bb1f4…` on `Qwen/Qwen3.5-2B` — the smallest instruct model in the 17-model catalogue, chosen because the task is a 6-way choice, not generation. Best win rate reached 0.6537 against a 0.70 target; the loop stopped short of its own bar, and that shows in the final score.
 - **Fusing:** Adaption returns a PEFT adapter. It is fused arithmetically into the fp16 base (`W' = W + (α/r)·B@A`) so the release loads with no adapter plumbing.
 - **Expand:** evaluated and not used. Adding reformulated rows would change the candidate lists and make the eval incomparable.
+- **Visualize:** not used. Adaptive Data and AutoScientist carried this entry, and criterion 4 is met by them; Visualize is the one product of the three that this work did not open, and the entry does not claim otherwise.
 
 ## Links
 
@@ -85,7 +86,7 @@ The finding that matters beyond this entry is the negative one: a careful determ
 - Dataset and data card on Hugging Face: https://huggingface.co/datasets/theundisputedgoat/naam-indic-entity-resolution
 - Kaggle dataset: https://www.kaggle.com/datasets/apex001/naam-indic-entity-resolution
 - Kaggle model: https://www.kaggle.com/models/apex001/naam-rerank
-- Runnable demo (Kaggle notebook, GPU, Run All): https://www.kaggle.com/code/apex001/naam-rerank-demo
+- Runnable demo (Kaggle notebook, GPU, Run All): https://www.kaggle.com/code/apex001/naam-rerank-demo — four rows, the retriever beside the model, one row where no option is correct, and one row in native script (Devanagari).
 
 ## Reproducibility
 

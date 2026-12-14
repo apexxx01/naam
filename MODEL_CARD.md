@@ -171,7 +171,6 @@ Same 336 sealed rows, same six-option lists, for every arm. The seal
 | 2 | **deterministic retriever** (the baseline) | **0.7530** | — | — |
 | 3 | transliterate-then-match, exact | 0.3482 | −0.4048 | −0.4583…−0.3542 |
 | 4 | this checkpoint alone | 0.7976 | +0.0446 | −0.0060…0.0982 |
-| 5 | checkpoint + retriever score | 0.8065 | +0.0536 | 0.0030…0.1071 |
 | 5 | **this checkpoint + retriever score (λ = 2)** | **0.8065** | **+0.0536** | **0.0030…0.1071** |
 
 **Arm 5 clears the pre-registered gate; arm 4 alone did not.** Read it with all
@@ -247,7 +246,8 @@ licence-audited Aksharantar pairs. No generated or augmented rows.
 - The holdout was sealed by SHA-256 before any training run and has never been
   trained on; every scorer verifies the seal before reading it.
 - Scoring runs with the chat template and **thinking disabled** (see the trap above).
-- The gate and the four arms were fixed in the repo before arm 4 was scored.
+- The gate and arms 1–3 were fixed in the repo before arm 4 was scored; arm 5 was
+  pre-registered in `PREREGISTRATION_ARM5.md` before it was scored.
 
 ## Limitations
 

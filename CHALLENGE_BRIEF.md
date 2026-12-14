@@ -4,7 +4,8 @@ What the Adaptive Intelligence Challenge actually asks for, checked against this
 repo. Every line is PASS, FAIL or UNKNOWN. Sources are named; nothing here is
 guessed.
 
-Last updated: 11 Dec 2026.
+Last updated: 12 Dec 2026. Two items are still open: **Visualize** (needs the
+user's Adaption login) and the **social post** (optional form field).
 
 ## Source
 
@@ -27,8 +28,8 @@ Last updated: 11 Dec 2026.
 | Winners | 21 Dec 2026, ₹1,50,000 / ₹1,00,000 / ₹50,000 cash + same in credits | — |
 
 Event page header says "Nov 19 – Dec 21", and the schedule block confirms the
-submission window is 10–17 Dec. The user's internal plan (polish by Sun 13 Dec,
-submit Mon 14 Dec) leaves two buffer days. PASS.
+submission window is 10–17 Dec. The user's plan (polish by Sun 13 Dec, submit Mon
+14 Dec) leaves two buffer days. PASS.
 
 ## Evaluation criteria (verbatim, weights NOT published)
 
@@ -48,13 +49,14 @@ Any priority order in this repo is therefore an inference, not a rule.
 | Check | Status |
 |---|---|
 | A baseline exists and is reported | PASS — deterministic retriever, 0.7530 on the sealed rows |
-| The tuned model beats it with a CI that excludes zero | **FAIL** — +0.0446, CI −0.0060…0.0982, McNemar p = 0.1006 |
+| A tuned arm beats it with a CI that excludes zero | PASS — arm 5, 0.8065, delta +0.0536, CI 0.0030…0.1071, McNemar p = 0.0444 |
+| The plain checkpoint is reported too | PASS — arm 4, 0.7976, CI −0.0060…0.0982, p = 0.1006, called a wash |
 | Base model measured too | PASS — arm 1, 0.5982 |
-| Improvement stated honestly as a wash | PASS — README, model card, submission draft all say it |
+| Multiplicity and power stated | PASS — five arms, no Bonferroni (0.01 would not clear), ≈848 rows for 80 % power |
+| Improvement stated honestly, small effect included | PASS — README, model card, submission draft all say "3 rows over arm 4" |
 
-This is the largest scoring risk: criterion 1 is the one the judges will read
-first, and the entry currently answers "no established gain". A judge reading
-only the headline sees a lost criterion.
+The risk here is now inverted: a judge may read the small effect as overreach. The
+answer is on the card, next to the number, not in a footnote.
 
 ### 2. Dataset quality and originality
 
@@ -63,8 +65,8 @@ only the headline sees a lost criterion.
 | Dataset released | PASS — HF dataset + Kaggle dataset, public |
 | Provenance and licence audit | PASS — 93 % of Aksharantar excluded by source; table published |
 | Originality | PASS — no generated rows; the join and the ambiguity rule are ours |
-| Data card | PASS — HF dataset card renders; splits wording to be fixed |
-| Row-count arithmetic explained | **FAIL** — 1,665 queries → 10,632 rows is not explained on the card |
+| Data card | PASS — explains `1,329 × 8 = 10,632`, `336 × 1 = 336`, and the shipped split |
+| The one field that looks like a split is explained | PASS — `queries.jsonl` `split` is upstream, noted on the card |
 
 ### 3. Real-world applicability
 
@@ -72,7 +74,8 @@ only the headline sees a lost criterion.
 |---|---|
 | A named user and decision | PASS — search box / contact matching; answer or ask |
 | A number a product can act on | PASS — abstention 0.866 coverage / 0.814 precision |
-| Something a person can try in 60 s | **FAIL** — no demo, no Space, no notebook |
+| Something a person can try in 60 s | PASS — Kaggle demo v3, `COMPLETE`, four rows, ~90 s end to end |
+| Native-script behaviour shown, not just claimed | PASS — demo v3 row `वाराणसी`: model right, retriever wrong |
 
 ### 4. Technical implementation and platform use
 
@@ -81,18 +84,19 @@ only the headline sees a lost criterion.
 | Adaptive Data | PASS — 10,632 rows uploaded, raw (passthrough) ingest, run id recorded |
 | AutoScientist | PASS — run `3a3bb1f4…` succeeded, settings and outcome recorded |
 | **Visualize** | **FAIL** — never used. The challenge names it in both the theme and the criteria |
-| Settings and what each product contributed | PARTIAL — SUBMISSION.md has it; no Visualize section exists |
+| Settings and what each product contributed | PASS — `SUBMISSION.md` has a section per product, and states plainly that Visualize was not used |
 
 ### 5. Open release quality
 
 | Check | Status |
 |---|---|
 | Model on HF, public | PASS — https://huggingface.co/theundisputedgoat/naam-rerank |
-| Model on Kaggle, public | PARTIAL — model shell public; weights upload in progress |
+| Model on Kaggle, public | PASS — https://www.kaggle.com/models/apex001/naam-rerank, version 2; the demo mounts and loads those weights |
 | Dataset on HF, public | PASS |
 | Dataset on Kaggle, public | PASS |
-| Model card with a runnable example | **FAIL** — card has a placeholder snippet, no runnable code |
-| Reproducible from a clean clone | PASS — 90 tests, `REPRODUCE.md` |
+| Model card with a runnable example | PASS — two snippets, both run; outputs recorded in the card |
+| Data card with front matter | PASS — restored and verified on the Hub |
+| Reproducible from a clean clone | PASS — 102 tests, `REPRODUCE.md` §0–§9 |
 | Licence consistent across repo, HF, Kaggle | PASS — model Apache-2.0, data "Other", code MIT |
 
 ## Submission form (from the FAQ: "What do I need to submit?")
@@ -104,21 +108,21 @@ only the headline sees a lost criterion.
 | Field | Required | Ready |
 |---|---|---|
 | Brief description of the idea | yes | PASS — `SUBMISSION.md` |
-| Kaggle link | yes | PARTIAL — dataset yes, model URL TBD |
-| Hugging Face link | yes | PASS |
+| Kaggle link | yes | PASS — model page |
+| Hugging Face link | yes | PASS — model page |
 | GitHub repository | optional | PASS |
-| Social media post links | optional | FAIL — no LinkedIn/X post exists |
-| Any additional URL | optional | not planned |
+| Social media post links | optional | FAIL — no post exists |
+| Any additional URL | optional | PASS — demo notebook |
 
 Exact character limits, required-field order and whether the form previews links:
-UNKNOWN ("Apex must paste" — only a logged-in user can open the form).
+UNKNOWN. Only a logged-in user can open the form.
 
 ## Rules that constrain the work
 
 - Individual participation; original work; third-party tools allowed under their
   licences. PASS — own code, public sources, stated licences.
-- Open weights on **both** Kaggle and Hugging Face. PARTIAL, see above.
-- Model card, documentation, reproducible results. PASS after the card fix.
+- Open weights on **both** Kaggle and Hugging Face. PASS.
+- Model card, documentation, reproducible results. PASS.
 - "No additional credits will be provided." ASSUMED: the credits already used are
   the budget; any further spend is a user decision.
 
@@ -130,21 +134,8 @@ UNKNOWN ("Apex must paste" — only a logged-in user can open the form).
 - The page asks for a "new state-of-the-art benchmark" in the overview but the
   rules list no SOTA requirement. Treated as aspiration, not a gate.
 
-## Gap list, in the order this repo will fix them
+## Open items
 
-1. Criterion 1 is unmet on its face. Either find a real, pre-registered gain, or
-   make the honest negative result the strongest possible story.
-2. Visualize is named in the criteria and never used. Cheapest honest path: a
-   read-only analysis session whose findings are cited in the docs.
-3. No runnable demo. A Space with curated examples, including one failure.
-4. Model card has no working code and a generic snippet.
-5. Dataset card does not explain the row arithmetic, and the split wording does
-   not match the upload.
-6. No social post (optional field, but it is free reach and the organisers track
-   it).
-7. Kaggle model weights not yet verified.
-
-## Apex must paste (pages only a logged-in user can open)
-
-- The submission form itself: field names, character limits, required fields.
-- Whether the form accepts multiple links in one field.
+1. **Visualize** — needs the user's Adaption login. Nothing else can substitute.
+2. **Social post** — optional field, user action.
+3. **Form field names and limits** — only visible to a logged-in user.

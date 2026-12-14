@@ -75,12 +75,13 @@ source before any join**. See `DATA_CARD.md`.
 
 ## Why the baseline exists first
 
-The entry's credibility rests on beating the dumb solution, not the zero-shot model. Five arms are reported for every metric:
+The entry's credibility rests on beating the dumb solution, not the zero-shot model. Five arms are reported, all on the same 336 sealed rows:
 
 1. base model, zero-shot
 2. **deterministic retriever** (this repo) — normalised alias index + phonetic skeleton + fuzzy match
 3. transliterate-then-match
 4. our tuned model
+5. our tuned model + the retriever's own score (the fused arm)
 
 If arm 4 does not beat arm 2 with a CI that excludes zero, the honest result is "no gain" and the card says so.
 
