@@ -1,9 +1,9 @@
 # Form fill — paste-ready
 
 Built from the screenshot of the form, 14 Dec 2026. Copy each block into the
-field of the same name. Character limits are not shown on the form, so a short
-fallback is given where the text is long. Every number below is in `RESULTS.md`
-with the file and command that produced it.
+field of the same name. The screenshot shows the 83-character title fits its box
+and the long description is accepted (the box scrolls). Every number below is in
+`RESULTS.md` with the file and command that produced it.
 
 ---
 
@@ -20,13 +20,13 @@ Same dropdown, same single option: **"Build, Customize & Release Your M…"**.
 
 ## Project Title
 
-Main (83 characters):
+Main (83 characters, confirmed to fit in the screenshot):
 
 ```
 naam — six suspects, one digit: romanized Indic names → Wikidata entity, or abstain
 ```
 
-Alternatives, same length class:
+Alternatives:
 
 ```
 naam — one name, six suspects, one digit: romanized Indic resolution, or nothing
@@ -44,30 +44,30 @@ naam — which Sachin? Six candidates, one digit, p = 0.0444
 
 ## Briefly describe your idea
 
-Main version (1,355 characters, 4 paragraphs):
+Main version (1,263 characters, 5 short paragraphs):
 
 ```
-Every Indian name has cousins. Sachin, Sachan, Sacheen — one cricketer, three keyboards. naam takes the name a person typed, looks at six candidates, and answers with one digit, or with nothing at all.
+Say it out loud: Sachin. Now type it. You might write Sachan. Or Sacheen. Same cricketer, three keyboards. Indian names drift in Latin letters, and a general model just guesses. naam does not guess: six suspects, one digit, or nothing at all.
 
-Getting there meant refusing to fake the data. 7,296,303 Aksharantar pairs scanned, 6,786,183 thrown out on licence grounds — 93% — leaving 510,120 clean pairs joined to 16,246 Wikidata entities. 1,665 queries, split 667/167 by entity, so no spelling of a holdout name ever reaches training. The holdout file was hashed and sealed before the first run.
+The hard part was never the model. It was the ground truth. Of 7.3 million transliteration pairs, 93% were unlicensed, so they went out before a line of training code. What stayed: 510,120 clean pairs, 16,246 Wikidata entities, and a holdout sealed by hash before the first run — split by entity, so no spelling of a test name ever reached the model.
 
-Then the model had to beat arithmetic. A phonetic retriever with a normalised alias index scores 0.7530 on 336 sealed rows. Qwen3.5-2B, LoRA r=32, 10,632 six-option rows through Adaption's AutoScientist: 0.7976. A wash. Feeding the retriever's own score back in as a λ=2 logit bonus: 0.8065, bootstrap interval 0.0030…0.1071, exact McNemar on 72 discordant rows p = 0.0444 — against a gate written before that score existed.
+Then the model had to beat arithmetic. A phonetic retriever sets the bar at 0.753 on the sealed rows. A Qwen3.5-2B LoRA on 10,632 shortlists: 0.798. A wash. Give the model the retriever's own confidence as one extra logit and it clears a gate written before that score existed: 0.8065, p = 0.044.
 
-The best finding is a trap. Thinking on: 0.1935, which is exactly the rate of getting option 1 by luck, because the reply budget ate the first bullet of a numbered plan. Thinking off, same weights: 0.7976.
+My favourite bug is a lesson. With thinking on, the model scored 0.1935 — exactly option-one-by-luck — because the token budget ate the first bullet of its own plan. Thinking off, same weights: 0.798.
 
-Abstention, chosen on train entities only: 86.6% coverage at 81.4% precision. Published beside the win: five arms, uncorrected p, 336 rows, 848 needed for 80% power.
+And it knows when to stop talking: 86.6% coverage at 81.4% precision, threshold chosen on training rows only. Small model. Clean data. Caveats printed next to the win.
 ```
 
-Short version (403 characters), if the main one does not fit:
+Short version (366 characters), if a shorter box appears:
 
 ```
-7.3M Aksharantar pairs in, 93% out on licence grounds, 510,120 clean pairs joined to 16,246 Wikidata entities, holdout sealed by hash before training. A phonetic retriever scores 0.7530. A Qwen3.5-2B LoRA through Adaption AutoScientist ties it at 0.7976. Handing the model the retriever's own score as a logit bonus gives 0.8065, interval 0.0030…0.1071, McNemar p = 0.0444, against a gate written first.
+Say it out loud: Sachin. Now type it: Sachan? Sacheen? Same cricketer, three keyboards. naam takes six suspects and answers with one digit, or with nothing. 93% of 7.3 million source pairs went out on licence grounds. A phonetic retriever set 0.753; a 2B LoRA tied it at 0.798; one extra logit from the retriever cleared the pre-registered gate at 0.8065, p = 0.044.
 ```
 
-Micro version (215 characters):
+Micro version (190 characters):
 
 ```
-One name, six suspects, one digit. A phonetic retriever sets 0.7530 on a sealed Indic-name holdout; a 2B LoRA ties it, then a logit fusion beats it at 0.8065, p = 0.0444. Abstains at 86.6% coverage, 81.4% precision.
+Six suspects, one digit. A phonetic retriever sets 0.753 on sealed Indic names; a 2B LoRA ties it; one extra logit beats it at 0.8065, p = 0.044. Abstains at 86.6% coverage, 81.4% precision.
 ```
 
 ---
@@ -89,12 +89,12 @@ https://github.com/apexxx01/naam
 This field has a red asterisk: the form will not save without it. Post once on
 LinkedIn, then paste the link here. The form accepts a post URL, not a profile.
 
-Suggested post text, if you want one:
+Suggested post text:
 
 ```
 I spent two weeks on one problem: "Sachin", "Sachan" and "Sacheen" are the same cricketer, and a general model just guesses.
 
-So I built naam. 93% of my source data was excluded on licence grounds before any training. A phonetic retriever set the bar at 0.753 on a sealed holdout. A 2B model trained with Adaption's AutoScientist tied it. Adding the retriever's own score as a logit bonus cleared a gate I wrote down beforehand: 0.8065, p = 0.0444.
+So I built naam. 93% of my source data was excluded on licence grounds before any training. A phonetic retriever set the bar at 0.753 on a sealed holdout. A 2B model trained with Adaption's AutoScientist tied it. Adding the retriever's own score as one extra logit cleared a gate I wrote down beforehand: 0.8065, p = 0.044.
 
 My favourite bug: with thinking on it scored 0.19 — the reply budget ate the first bullet of its numbered plan.
 
@@ -156,7 +156,6 @@ inside the GitHub repository, which the form does link. Nothing is orphaned.
 
 1. Every field with a red asterisk is filled, and the LinkedIn field is a real
    post URL.
-2. Press **Save**. The screenshot shows a Save button, not a Submit button. If a
-   Submit step comes after it, read the confirmation text before you press it:
-   after submit the entry cannot be changed.
+2. Press **Save**. Read the text after Save before you confirm; after submit the
+   entry cannot be changed.
 3. Deadline is Thu 17 Dec 2026, 23:59 IST.
