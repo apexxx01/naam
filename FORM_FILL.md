@@ -83,13 +83,12 @@ https://github.com/apexxx01/naam
 ## Social Media post link (LinkedIn) — REQUIRED
 
 ```
-<after you post>
+https://www.linkedin.com/feed/update/urn:li:activity:7538971014672617472/
 ```
 
-This field has a red asterisk: the form will not save without it. Post once on
-LinkedIn, then paste the link here. The form accepts a post URL, not a profile.
+Published 14 Dec 2026. The form accepts a post URL, not a profile.
 
-Suggested post text:
+Post text as published:
 
 ```
 I spent two weeks on one problem: "Sachin", "Sachan" and "Sacheen" are the same cricketer, and a general model just guesses.

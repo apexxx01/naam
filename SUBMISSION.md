@@ -101,6 +101,7 @@ These are the platform's own records, fetched read-only (`python3 scripts/platfo
 - Kaggle dataset: https://www.kaggle.com/datasets/apex001/naam-indic-entity-resolution
 - Kaggle model: https://www.kaggle.com/models/apex001/naam-rerank
 - Runnable demo (Kaggle notebook, GPU, Run All): https://www.kaggle.com/code/apex001/naam-rerank-demo — four rows, the retriever beside the model, one row where no option is correct, and one row in native script (Devanagari).
+- LinkedIn post: https://www.linkedin.com/feed/update/urn:li:activity:7538971014672617472/
 
 ## Reproducibility
 

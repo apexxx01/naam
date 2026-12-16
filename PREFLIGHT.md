@@ -61,12 +61,10 @@ produced it; nothing here is assumed.
 | Visualize use | PASS | five questions answered on the training dataset; answers in `VISUALIZE_FINDINGS.md`, screenshots in `docs/visualize/` |
 | Visualize answers re-checked on the whole file | PASS | `python3 scripts/visualize_crosscheck.py` → 10,632 rows, 318–528 characters, 10 lines, six options, one template, 63,792 option lines = 10,632 × 6 |
 | Visualize limits stated | PASS | view loads 5,000 of 10,632 rows; no language column; both stated in `SUBMISSION.md` |
-| Social post link | FAIL | none published; the form marks the LinkedIn field **required**, so the form cannot save without it |
+| Social post link | PASS | LinkedIn post published: `https://www.linkedin.com/feed/update/urn:li:activity:7538971014672617472/`, returns 200; pasted into `FORM_FILL.md` |
 
 ## Apex must do
 
-1. Post once on LinkedIn (the field is required) and on X if you want, then
-   paste the links into `FORM_FILL.md` and the form.
-2. Fill the form from `FORM_FILL.md` — ten fields, values ready — and press Save.
-   After submit, nothing can be changed. Character limits are not shown on the
-   form; use the short fallback text if the long one is rejected.
+1. Fill the form from `FORM_FILL.md` — ten fields, values ready, LinkedIn link
+   included — and press Save. After submit, nothing can be changed.
+2. Optional: reuse the same text for the X field.
